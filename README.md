@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Biblioteca de Manuales Interactivos
 
-## Getting Started
+Aplicación web en **Next.js (App Router + TypeScript)** orientada a taller técnico para explorar, buscar y renderizar **láminas técnicas interactivas en HTML/SVG** organizadas por **marca** dentro de `PDF INTERACTIVOS/`, con acceso opcional al PDF original de respaldo en `PDF/`.
 
-First, run the development server:
+## Cómo funciona la estructura de carpetas
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+```text
+lector-app-interactive/
+├── PDF INTERACTIVOS/
+│   └── <Marca>/
+│       └── <Nombre-Manual>.html   # Lámina técnica HTML/SVG autocontenida
+├── PDF/
+│   └── <Nombre-Manual>.pdf        # (Opcional) PDF original homónimo para consulta
+├── app/                           # App Router y Route Handlers (/api/manuals)
+├── components/                    # Biblioteca por marcas y Lector directo
+└── lib/                           # Esquemas Zod y auto-descubrimiento de HTML
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Marcas automáticas**: cada subcarpeta dentro de `PDF INTERACTIVOS/` se detecta dinámicamente como una categoría de marca (por ejemplo `Caldaia`).
+- **Metadatos e indexación**: el servidor lee `<title>`, `<meta name="description">` y el texto del HTML para habilitar la búsqueda por marca, modelo o código de falla (`E01`–`E10`).
+- **Sin carga ni borrado desde la web**: las láminas se mantienen protegidas en disco y se sirven en modo solo lectura.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Desarrollo y compilación con `pnpm`
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm install
+pnpm dev
+```
 
-## Learn More
+Para validar tipos, reglas de lint y compilación de producción:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+pnpm lint
+pnpm build
+pnpm start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Endpoints integrados
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `GET /api/manuals?q=&brand=` — Lista marcas disponibles y manuales filtrados.
+- `GET /api/manuals/[id]` — Devuelve los metadatos del manual interactivo.
+- `GET /api/manuals/[id]/interactive` — Sirve el archivo `.html` autocontenido (`no-store`).
+- `GET /api/manuals/[id]/pdf` — Sirve el PDF homónimo desde `PDF/` si existe.

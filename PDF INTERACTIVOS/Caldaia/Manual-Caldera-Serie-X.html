@@ -1,0 +1,3651 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#EFEBE3" />
+  <meta name="description" content="Calderas Murales Digitales Caldaia Series X (Xa30, X30f, Xa30f, X35f, Xa35f y línea City): corte técnico, instalación, salida de humos y códigos E01–E10." />
+  <title>Caldaia Series X — Calderas Murales Digitales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Instrument+Serif:ital@0;1&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --paper: #EFEBE3;
+      --paper-alt: #EAE5DB;
+      --ink: #1A1A1A;
+      --ink-muted: #5A574F;
+      --ink-faint: #B8B2A6;
+      --line: #2C2A26;
+      --line-soft: rgba(26, 26, 26, 0.22);
+      --orange: #D9480F;
+      --blue: #1F5BFF;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+      --ease-heavy: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--paper);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-image:
+        linear-gradient(to right, rgba(26, 26, 26, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(26, 26, 26, 0.03) 1px, transparent 1px);
+      background-size: 32px 32px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      background: transparent;
+      border: none;
+      padding: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible,
+    [tabindex]:focus-visible {
+      outline: 2px solid var(--blue);
+      outline-offset: 2px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .serif {
+      font-family: var(--font-serif);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .sheet {
+      display: grid;
+      grid-template-rows: auto auto 1fr auto;
+      min-height: 100vh;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* A. TOP HEADER */
+    .topbar {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 20px;
+      padding: 10px 24px;
+      border-bottom: 1px solid var(--line-soft);
+      background-color: var(--paper);
+    }
+
+    .topbar-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 16px;
+      min-width: 0;
+      flex-wrap: wrap;
+    }
+
+    .sheet-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .sheet-title {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(22px, 2.3vw, 30px);
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      text-wrap: balance;
+    }
+
+    .flow-legend {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .dot-orange { background-color: var(--orange); }
+    .dot-blue { background-color: var(--blue); }
+
+    .topbar-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kbd-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 9px;
+      border: 1px solid var(--line-soft);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background-color 180ms var(--ease-heavy), border-color 180ms var(--ease-heavy), color 180ms var(--ease-heavy);
+    }
+
+    .kbd-btn:hover {
+      border-color: var(--ink);
+      background-color: rgba(26, 26, 26, 0.04);
+    }
+
+    .kbd-btn[aria-pressed="true"] {
+      background-color: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .kbd-btn[disabled] {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .kbd-key {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
+      border: 1px solid currentColor;
+      font-size: 9px;
+      line-height: 1;
+    }
+
+    /* SHEET SWITCHER BAR */
+    .sheet-nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: stretch;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+      background-color: var(--paper-alt);
+      padding: 0 24px;
+      gap: 12px;
+    }
+
+    .sheet-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+
+    .sheet-tab {
+      padding: 9px 16px;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      border-right: 1px solid var(--line-soft);
+      position: relative;
+      transition: background-color 180ms var(--ease-heavy), color 180ms var(--ease-heavy);
+    }
+
+    .sheet-tab:first-child {
+      border-left: 1px solid var(--line-soft);
+    }
+
+    .sheet-tab:hover {
+      color: var(--ink);
+      background-color: rgba(26, 26, 26, 0.04);
+    }
+
+    .sheet-tab[aria-selected="true"] {
+      background-color: var(--paper);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .sheet-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background-color: var(--paper);
+    }
+
+    .sheet-tab[aria-selected="true"]::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 2px;
+      background-color: var(--ink);
+    }
+
+    .sheet-pdf-ref {
+      display: flex;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    /* WORKSPACE VIEW CONTAINERS */
+    .sheet-view[hidden] {
+      display: none !important;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 248px minmax(420px, 1fr) 360px;
+      min-height: 0;
+    }
+
+    /* B. LEFT PANEL */
+    .panel-left {
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      background-color: var(--paper);
+    }
+
+    .panel-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--line-soft);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .variant-list {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .variant-btn {
+      text-align: left;
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--line-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      position: relative;
+      transition: background-color 220ms var(--ease-heavy);
+    }
+
+    .variant-btn:last-child {
+      border-bottom: none;
+    }
+
+    .variant-btn:hover {
+      background-color: rgba(26, 26, 26, 0.035);
+    }
+
+    .variant-btn[aria-pressed="true"] {
+      background-color: rgba(26, 26, 26, 0.06);
+    }
+
+    .variant-btn[aria-pressed="true"]::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 3px;
+      background-color: var(--ink);
+    }
+
+    .variant-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .variant-name {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      line-height: 1.1;
+      font-weight: 400;
+    }
+
+    .variant-dots {
+      display: flex;
+      gap: 4px;
+      align-items: center;
+    }
+
+    .variant-models {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      color: var(--ink-muted);
+      letter-spacing: 0.04em;
+    }
+
+    .variant-mini-svg {
+      width: 100%;
+      height: 68px;
+      display: block;
+    }
+
+    .variant-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* C. CENTER CANVAS */
+    .panel-center {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      position: relative;
+      background-color: var(--paper);
+    }
+
+    .canvas-subbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px 14px;
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .canvas-meta {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .part-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 10px;
+      align-items: center;
+    }
+
+    .part-nav-btn {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.04em;
+      padding: 3px 4px;
+      color: var(--ink-muted);
+      border-bottom: 1px solid transparent;
+      transition: color 180ms var(--ease-heavy), border-color 180ms var(--ease-heavy), opacity 220ms var(--ease-heavy);
+    }
+
+    .part-nav-btn:hover {
+      color: var(--ink);
+      border-bottom-color: var(--ink-muted);
+    }
+
+    .part-nav-btn[aria-pressed="true"] {
+      color: var(--ink);
+      font-weight: 600;
+      border-bottom-color: var(--ink);
+    }
+
+    .part-nav-btn.is-hidden {
+      display: none;
+    }
+
+    .back-btn {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border: 1px solid var(--ink);
+      transition: background-color 180ms var(--ease-heavy), color 180ms var(--ease-heavy);
+    }
+
+    .back-btn:hover {
+      background-color: var(--ink);
+      color: var(--paper);
+    }
+
+    .back-btn[hidden] {
+      display: none;
+    }
+
+    .svg-stage {
+      flex: 1;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      min-height: 460px;
+      overflow: hidden;
+    }
+
+    .stage-svg {
+      width: 100%;
+      height: 100%;
+      max-height: 550px;
+      display: block;
+      user-select: none;
+    }
+
+    .dim-line {
+      stroke: var(--ink-faint);
+      stroke-width: 0.8;
+      fill: none;
+    }
+
+    .dim-text {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      fill: var(--ink-muted);
+      letter-spacing: 0.06em;
+    }
+
+    .chassis-line {
+      stroke: var(--ink);
+      stroke-width: 1.1;
+      fill: none;
+    }
+
+    .chassis-faint {
+      stroke: rgba(26, 26, 26, 0.25);
+      stroke-width: 0.9;
+      fill: none;
+    }
+
+    .part-group {
+      cursor: pointer;
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: opacity 320ms var(--ease-heavy), transform 480ms var(--ease-heavy);
+    }
+
+    .part-group .hit-area {
+      fill: transparent;
+      stroke: transparent;
+      stroke-width: 12;
+    }
+
+    .part-group.is-dimmed { opacity: 0.16; }
+    .part-group.is-absent { opacity: 0; pointer-events: none; transform: translateY(-14px) scale(0.96); }
+
+    .part-outline {
+      stroke: var(--ink);
+      stroke-width: 1.2;
+      fill: var(--paper);
+      transition: stroke 220ms var(--ease-heavy), stroke-width 220ms var(--ease-heavy);
+    }
+
+    .part-detail {
+      stroke: var(--ink);
+      stroke-width: 0.85;
+      fill: none;
+    }
+
+    .part-group:hover .part-outline,
+    .part-group.is-selected .part-outline {
+      stroke-width: 1.65;
+    }
+
+    .sub-part {
+      transform-box: fill-box;
+      transform-origin: center;
+      transition: transform 520ms var(--ease-heavy);
+    }
+
+    .part-group.is-selected .sub-part-a { transform: translate(var(--tx-a, 0px), var(--ty-a, -18px)); }
+    .part-group.is-selected .sub-part-b { transform: translate(var(--tx-b, 0px), var(--ty-b, 0px)); }
+    .part-group.is-selected .sub-part-c { transform: translate(var(--tx-c, 0px), var(--ty-c, 18px)); }
+
+    .hover-callout {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 180ms var(--ease-heavy);
+    }
+
+    .part-group:hover .hover-callout,
+    .part-group:focus-visible .hover-callout {
+      opacity: 1;
+    }
+
+    .part-group.is-selected .hover-callout {
+      opacity: 0;
+    }
+
+    .hover-leader {
+      stroke: var(--ink);
+      stroke-width: 0.9;
+      fill: none;
+      stroke-dasharray: 180;
+      stroke-dashoffset: 180;
+      transition: stroke-dashoffset 320ms var(--ease-heavy);
+    }
+
+    .part-group:hover .hover-leader { stroke-dashoffset: 0; }
+
+    .explode-callouts {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 280ms var(--ease-heavy) 120ms;
+    }
+
+    .part-group.is-selected .explode-callouts { opacity: 1; }
+
+    .callout-kicker {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      letter-spacing: 0.1em;
+      fill: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    .callout-title {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      fill: var(--ink);
+    }
+
+    #camera-rig {
+      transform-origin: 420px 280px;
+      transition: transform 560ms var(--ease-heavy);
+    }
+
+    .flow-path {
+      fill: none;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      opacity: 0;
+      transition: opacity 280ms var(--ease-heavy);
+      pointer-events: none;
+    }
+
+    .flow-path.is-active { opacity: 1; }
+
+    .flow-orange {
+      stroke: var(--orange);
+      stroke-width: 2.4;
+      stroke-dasharray: 7 7;
+      animation: flowDash 1.1s linear infinite;
+    }
+
+    .flow-blue {
+      stroke: var(--blue);
+      stroke-width: 2.2;
+      stroke-dasharray: 6 6;
+      animation: flowDash 1.25s linear infinite;
+    }
+
+    .flow-flame {
+      fill: var(--orange);
+      opacity: 0;
+      transition: opacity 260ms var(--ease-heavy);
+    }
+
+    .flow-flame.is-active {
+      opacity: 0.9;
+      animation: flamePulse 0.9s ease-in-out infinite alternate;
+    }
+
+    @keyframes flowDash {
+      to { stroke-dashoffset: -28; }
+    }
+
+    @keyframes flamePulse {
+      from { transform: scaleY(0.92); opacity: 0.75; }
+      to { transform: scaleY(1.08); opacity: 1; }
+    }
+
+    .xray-ring {
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 200ms var(--ease-heavy);
+    }
+
+    .xray-ring.is-visible { opacity: 1; }
+
+    .tour-bar {
+      position: absolute;
+      bottom: 42px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: var(--ink);
+      color: var(--paper);
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      z-index: 10;
+    }
+
+    .tour-bar[hidden] { display: none; }
+
+    .tour-nav-btn {
+      padding: 2px 6px;
+      border: 1px solid rgba(239, 235, 227, 0.4);
+      font-size: 10px;
+    }
+
+    .tour-nav-btn:hover {
+      background-color: var(--paper);
+      color: var(--ink);
+    }
+
+    .canvas-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 20px;
+      border-top: 1px solid var(--line-soft);
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .canvas-foot strong {
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    /* D. RIGHT PANEL */
+    .panel-right {
+      border-left: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      background-color: var(--paper);
+      overflow-y: auto;
+    }
+
+    .workshop-body {
+      padding: 16px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .ref-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .ref-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--ink);
+    }
+
+    .close-explode-btn {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--ink-muted);
+      padding-bottom: 1px;
+    }
+
+    .close-explode-btn:hover { border-bottom-color: var(--ink); }
+
+    .piece-heading {
+      margin: 4px 0 0;
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: 27px;
+      line-height: 1.08;
+      text-wrap: balance;
+    }
+
+    .piece-manual-code {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .workshop-section {
+      border-top: 1px solid var(--line-soft);
+      padding-top: 13px;
+    }
+
+    .section-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 8px;
+    }
+
+    .what-text {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    .steps-diagrams {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .step-diagram-card {
+      border-top: 1px solid var(--line-soft);
+      padding-top: 6px;
+    }
+
+    .step-diagram-cap {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 4px;
+    }
+
+    .step-diagram-svg {
+      width: 100%;
+      height: 50px;
+      display: block;
+      border: 1px solid var(--line-soft);
+      background-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .steps-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .steps-list li {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 8px;
+      font-size: 12.5px;
+      line-height: 1.42;
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+      padding-top: 2px;
+    }
+
+    .fault-block { margin-bottom: 10px; }
+    .fault-block:last-child { margin-bottom: 0; }
+
+    .fault-subtitle {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin: 0 0 3px;
+    }
+
+    .fault-copy {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--ink-muted);
+    }
+
+    .error-codes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .error-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 6px;
+      border: 1px solid var(--orange);
+      color: var(--orange);
+    }
+
+    .norm-tag {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 2px 6px;
+      border: 1px solid var(--blue);
+      color: var(--blue);
+    }
+
+    /* E. BOTTOM BAR */
+    .bottombar {
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 248px repeat(4, 1fr);
+      background-color: var(--paper);
+    }
+
+    .bottom-intro {
+      padding: 13px 16px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .bottom-kicker {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .bottom-heading {
+      margin: 0;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .reset-flow-btn {
+      align-self: flex-start;
+      margin-top: 4px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--ink-muted);
+    }
+
+    .reset-flow-btn:hover {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    .moment-btn {
+      text-align: left;
+      padding: 13px 16px;
+      border-right: 1px solid var(--line-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      position: relative;
+      transition: background-color 200ms var(--ease-heavy);
+    }
+
+    .moment-btn:last-child { border-right: none; }
+    .moment-btn:hover { background-color: rgba(26, 26, 26, 0.035); }
+    .moment-btn[aria-pressed="true"] { background-color: rgba(26, 26, 26, 0.065); }
+
+    .moment-btn[aria-pressed="true"]::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 2px;
+      background-color: var(--ink);
+    }
+
+    .moment-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .moment-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.1;
+    }
+
+    .moment-num {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      color: var(--ink-muted);
+      margin-right: 4px;
+    }
+
+    .moment-desc {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.38;
+      color: var(--ink-muted);
+    }
+
+    /* FLUE CALCULATOR BAR (Lámina 03 Bottom) */
+    .flue-calc-bar {
+      border-top: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 248px 1fr 1.2fr;
+      background-color: var(--paper);
+    }
+
+    .flue-controls {
+      padding: 12px 20px;
+      border-right: 1px solid var(--line-soft);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 20px;
+    }
+
+    .calc-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .calc-select,
+    .calc-range {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--line-soft);
+      padding: 4px 8px;
+    }
+
+    .flue-result {
+      padding: 12px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .flue-verdict {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .verdict-ok { color: var(--blue); }
+    .verdict-warn { color: var(--orange); }
+
+    /* SHEET 04 TABLES & DIAGNOSTICS */
+    .tech-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      padding: 16px 20px;
+    }
+
+    .tech-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .tech-table th,
+    .tech-table td {
+      border-bottom: 1px solid var(--line-soft);
+      padding: 7px 10px;
+      text-align: left;
+    }
+
+    .tech-table th {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .tech-table td.num {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .code-btn-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+      gap: 6px;
+      padding: 16px 20px 8px;
+    }
+
+    .code-select-btn {
+      border: 1px solid var(--line-soft);
+      padding: 8px 10px;
+      text-align: left;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      transition: border-color 160ms var(--ease-heavy), background-color 160ms var(--ease-heavy);
+    }
+
+    .code-select-btn:hover {
+      border-color: var(--ink);
+    }
+
+    .code-select-btn[aria-pressed="true"] {
+      background-color: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .board-btn-area {
+      cursor: pointer;
+    }
+    .board-btn-area:hover rect,
+    .board-btn-area:hover circle,
+    .board-btn-area.is-active rect,
+    .board-btn-area.is-active circle {
+      stroke: var(--orange);
+      stroke-width: 1.8;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .flow-orange, .flow-blue { stroke-dasharray: none; }
+    }
+
+    @media (max-width: 1120px) {
+      .workspace { grid-template-columns: 220px 1fr 310px; }
+      .bottombar { grid-template-columns: 220px repeat(4, 1fr); }
+      .flue-calc-bar { grid-template-columns: 220px 1fr 1fr; }
+    }
+
+    @media (max-width: 920px) {
+      .topbar { grid-template-columns: 1fr; gap: 10px; }
+      .workspace { grid-template-columns: 1fr; }
+      .panel-left { border-right: none; border-bottom: 1px solid var(--line); }
+      .variant-list { flex-direction: row; overflow-x: auto; }
+      .variant-btn { min-width: 220px; border-bottom: none; border-right: 1px solid var(--line-soft); }
+      .panel-right { border-left: none; border-top: 1px solid var(--line); }
+      .bottombar, .flue-calc-bar { grid-template-columns: 1fr; }
+      .bottom-intro, .flue-controls { border-right: none; border-bottom: 1px solid var(--line-soft); }
+      .moment-btn { border-right: none; border-bottom: 1px solid var(--line-soft); }
+    }
+  </style>
+</head>
+<body>
+  <a href="#active-workspace" class="sr-only">Saltar al contenido técnico</a>
+
+  <div class="sheet">
+    <!-- A. TOP BAR -->
+    <header class="topbar">
+      <div class="topbar-title-group">
+        <span class="sheet-kicker" id="global-kicker">LÁMINA TÉCNICA N.º 01 · CALDAIA SERIES X</span>
+        <h1 class="sheet-title" id="global-title">Cómo funciona una caldera mural digital por dentro</h1>
+      </div>
+
+      <div class="flow-legend" aria-label="Leyenda de circuitos">
+        <span class="legend-item"><span class="dot dot-orange" aria-hidden="true"></span> GAS / LLAMA / AGUA CALIENTE</span>
+        <span class="legend-item"><span class="dot dot-blue" aria-hidden="true"></span> AGUA FRÍA / RETORNO / NORMA Y CONTROL</span>
+      </div>
+
+      <div class="topbar-controls">
+        <button type="button" id="btn-xray" class="kbd-btn" aria-pressed="false" title="Activar o desactivar lupa de rayos X (Tecla L)">
+          <span class="kbd-key">L</span>
+          <span>LUPA RAYOS X</span>
+        </button>
+        <button type="button" id="btn-tour" class="kbd-btn" aria-pressed="false" title="Iniciar recorrido guiado por piezas (Tecla P o R)">
+          <span class="kbd-key">P</span>
+          <span>RECORRIDO GUIADO</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- SHEET SWITCHER -->
+    <nav class="sheet-nav" aria-label="Secciones del manual Caldaia Series X">
+      <div class="sheet-tabs" role="tablist" aria-label="Láminas técnicas">
+        <button type="button" role="tab" class="sheet-tab" data-sheet="funcionamiento" aria-selected="true">01 · Funcionamiento</button>
+        <button type="button" role="tab" class="sheet-tab" data-sheet="instalacion" aria-selected="false">02 · Instalación y Conexiones</button>
+        <button type="button" role="tab" class="sheet-tab" data-sheet="humos" aria-selected="false">03 · Salida de Humos</button>
+        <button type="button" role="tab" class="sheet-tab" data-sheet="ficha" aria-selected="false">04 · Ficha, Tablero y Códigos</button>
+      </div>
+      <div class="sheet-pdf-ref" id="sheet-pdf-ref">Manual Caldaia 25-001-11 · Secciones 1 y 3 (Págs. 2–8)</div>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- LÁMINA 01: FUNCIONAMIENTO INTERNO                                   -->
+    <!-- =================================================================== -->
+    <div id="view-funcionamiento" class="sheet-view">
+      <main id="active-workspace" class="workspace">
+        <aside class="panel-left" aria-label="Arquitecturas del manual">
+          <div class="panel-header">
+            <span>ARQUITECTURA</span>
+            <span class="mono">03 VARIANTES</span>
+          </div>
+
+          <div class="variant-list" role="group" aria-label="Seleccionar variante de caldera">
+            <button type="button" class="variant-btn" data-variant="natural-doble" aria-pressed="false">
+              <div class="variant-head">
+                <span class="variant-name">I. Tiro Natural</span>
+                <span class="variant-dots" aria-hidden="true">
+                  <span class="dot dot-orange"></span>
+                  <span class="dot dot-blue"></span>
+                </span>
+              </div>
+              <div class="variant-models">Xa30 · Xa30 City</div>
+              <svg class="variant-mini-svg" viewBox="0 0 210 68" aria-hidden="true">
+                <rect x="65" y="10" width="80" height="50" fill="none" stroke="#1A1A1A" stroke-width="1"/>
+                <path d="M92 10 L96 2 L114 2 L118 10" fill="none" stroke="#1A1A1A" stroke-width="1"/>
+                <line x1="105" y1="2" x2="105" y2="0" stroke="#D9480F" stroke-width="1.2"/>
+                <rect x="78" y="17" width="54" height="23" fill="none" stroke="#1A1A1A" stroke-width="0.8" stroke-dasharray="2 2"/>
+                <line x1="84" y1="34" x2="126" y2="34" stroke="#D9480F" stroke-width="1.5"/>
+                <rect x="78" y="45" width="24" height="10" fill="none" stroke="#1F5BFF" stroke-width="1"/>
+                <circle cx="122" cy="50" r="5" fill="none" stroke="#1F5BFF" stroke-width="1"/>
+              </svg>
+              <div class="variant-foot">
+                <span>CÁMARA ABIERTA · ACS</span>
+                <span>7 BLOQUES</span>
+              </div>
+            </button>
+
+            <button type="button" class="variant-btn" data-variant="forzado-doble" aria-pressed="true">
+              <div class="variant-head">
+                <span class="variant-name">II. Tiro Forzado</span>
+                <span class="variant-dots" aria-hidden="true">
+                  <span class="dot dot-orange"></span>
+                  <span class="dot dot-blue"></span>
+                </span>
+              </div>
+              <div class="variant-models">Xa30f · Xa35f · Xa30fP City</div>
+              <svg class="variant-mini-svg" viewBox="0 0 210 68" aria-hidden="true">
+                <rect x="65" y="10" width="80" height="50" fill="none" stroke="#1A1A1A" stroke-width="1"/>
+                <rect x="97" y="1" width="16" height="9" fill="none" stroke="#1A1A1A" stroke-width="1"/>
+                <circle cx="105" cy="18" r="5.5" fill="none" stroke="#1A1A1A" stroke-width="1"/>
+                <rect x="76" y="14" width="58" height="26" fill="none" stroke="#1A1A1A" stroke-width="1"/>
+                <line x1="84" y1="34" x2="126" y2="34" stroke="#D9480F" stroke-width="1.5"/>
+                <rect x="78" y="45" width="24" height="10" fill="none" stroke="#D9480F" stroke-width="1"/>
+                <circle cx="122" cy="50" r="5" fill="none" stroke="#1F5BFF" stroke-width="1"/>
+              </svg>
+              <div class="variant-foot">
+                <span>CÁMARA CERRADA · ACS</span>
+                <span>7 BLOQUES</span>
+              </div>
+            </button>
+
+            <button type="button" class="variant-btn" data-variant="forzado-calef" aria-pressed="false">
+              <div class="variant-head">
+                <span class="variant-name">III. Sólo Calefacción</span>
+                <span class="variant-dots" aria-hidden="true">
+                  <span class="dot dot-orange"></span>
+                </span>
+              </div>
+              <div class="variant-models">X30f · X35f · X35T City</div>
+              <svg class="variant-mini-svg" viewBox="0 0 210 68" aria-hidden="true">
+                <rect x="65" y="10" width="80" height="50" fill="none" stroke="#1A1A1A" stroke-width="1"/>
+                <rect x="97" y="1" width="16" height="9" fill="none" stroke="#1A1A1A" stroke-width="1"/>
+                <circle cx="105" cy="18" r="5.5" fill="none" stroke="#1A1A1A" stroke-width="1"/>
+                <rect x="76" y="14" width="58" height="26" fill="none" stroke="#1A1A1A" stroke-width="1"/>
+                <line x1="84" y1="34" x2="126" y2="34" stroke="#D9480F" stroke-width="1.5"/>
+                <line x1="78" y1="50" x2="112" y2="50" stroke="#1F5BFF" stroke-width="1"/>
+                <circle cx="122" cy="50" r="5" fill="none" stroke="#1F5BFF" stroke-width="1"/>
+              </svg>
+              <div class="variant-foot">
+                <span>CIRCUITO ÚNICO CALEF.</span>
+                <span>6 BLOQUES</span>
+              </div>
+            </button>
+          </div>
+        </aside>
+
+        <section class="panel-center" aria-label="Diagrama técnico interactivo">
+          <div class="canvas-subbar">
+            <div class="canvas-meta">
+              <span id="fig-code">FIG. 2 · CORTE TÉCNICO (TIRO FORZADO · DOBLE SERVICIO)</span>
+              <span id="mode-hint">HAZ CLIC EN UNA PIEZA PARA DESPIEZAR</span>
+            </div>
+
+            <div class="part-pills" role="group" aria-label="Selección rápida de piezas">
+              <button type="button" class="part-nav-btn" data-part="quemador" aria-pressed="true">[01] Quemador</button>
+              <button type="button" class="part-nav-btn" data-part="intercambiador" aria-pressed="false">[02] Intercambiador</button>
+              <button type="button" class="part-nav-btn" data-part="humos" aria-pressed="false">[03] Humos</button>
+              <button type="button" class="part-nav-btn" data-part="bomba" aria-pressed="false">[04] Bomba</button>
+              <button type="button" class="part-nav-btn" data-part="expansion" aria-pressed="false">[05] Expansión</button>
+              <button type="button" class="part-nav-btn" data-part="gas-control" aria-pressed="false">[06] Gas y Placa</button>
+              <button type="button" class="part-nav-btn" data-part="acs" aria-pressed="false">[07] Circuito ACS</button>
+            </div>
+
+            <button type="button" id="btn-back-full" class="back-btn" hidden>← VOLVER AL EQUIPO COMPLETO [ESC]</button>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="boiler-svg" class="stage-svg" viewBox="0 0 840 560" role="img" aria-label="Corte técnico interactivo de caldera mural Caldaia Series X">
+              <defs>
+                <clipPath id="xray-clip">
+                  <circle id="xray-clip-circle" cx="420" cy="280" r="105" />
+                </clipPath>
+                <pattern id="hatch" width="6" height="6" patternTransform="rotate(45 0 0)" patternUnits="userSpaceOnUse">
+                  <line x1="0" y1="0" x2="0" y2="6" stroke="rgba(26,26,26,0.16)" stroke-width="0.9" />
+                </pattern>
+              </defs>
+
+              <g id="dimensions-layer" aria-hidden="true">
+                <line class="dim-line" x1="250" y1="36" x2="590" y2="36" />
+                <line class="dim-line" x1="250" y1="28" x2="250" y2="44" />
+                <line class="dim-line" x1="590" y1="28" x2="590" y2="44" />
+                <rect x="382" y="27" width="76" height="16" fill="#EFEBE3" />
+                <text class="dim-text" x="420" y="39" text-anchor="middle">ANCHO 400 MM</text>
+
+                <line class="dim-line" x1="205" y1="68" x2="205" y2="478" />
+                <line class="dim-line" x1="197" y1="68" x2="213" y2="68" />
+                <line class="dim-line" x1="197" y1="478" x2="213" y2="478" />
+                <rect x="172" y="255" width="66" height="22" fill="#EFEBE3" />
+                <text class="dim-text" x="205" y="269" text-anchor="middle">ALTO 770</text>
+
+                <text class="dim-text" x="288" y="532" text-anchor="middle">MAND. 3/4"</text>
+                <text class="dim-text" x="352" y="532" text-anchor="middle">ACS 1/2"</text>
+                <text class="dim-text" x="420" y="532" text-anchor="middle">GAS 3/4"</text>
+                <text class="dim-text" x="488" y="532" text-anchor="middle">AFS 1/2"</text>
+                <text class="dim-text" x="552" y="532" text-anchor="middle">RET. 3/4"</text>
+              </g>
+
+              <g id="outer-casing-layer" style="display: none;">
+                <rect x="250" y="68" width="340" height="410" fill="#F4F1EA" stroke="#1A1A1A" stroke-width="1.3" />
+                <line x1="264" y1="68" x2="264" y2="478" stroke="#1A1A1A" stroke-width="0.7" />
+                <line x1="576" y1="68" x2="576" y2="478" stroke="#1A1A1A" stroke-width="0.7" />
+                <text x="420" y="275" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" letter-spacing="4" fill="#1A1A1A">CALDAIA · SERIES X</text>
+                <text x="420" y="294" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9" letter-spacing="2" fill="#5A574F">400 × 770 × 340 MM</text>
+                <rect x="330" y="424" width="180" height="44" fill="#EFEBE3" stroke="#1A1A1A" stroke-width="1" />
+                <circle cx="352" cy="446" r="12" fill="none" stroke="#1A1A1A" stroke-width="1" />
+                <rect x="380" y="432" width="80" height="28" fill="none" stroke="#1A1A1A" stroke-width="0.9" />
+                <text x="420" y="450" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="#1A1A1A">DIGITAL 88°C</text>
+              </g>
+
+              <g id="internal-cutaway-wrapper">
+                <g id="camera-rig">
+                  <g id="boiler-chassis">
+                    <rect class="chassis-faint" x="250" y="68" width="340" height="410" />
+                    <path class="chassis-faint" d="M288 478 L288 515 M288 478 L288 335 L335 335 L335 190" />
+                    <path class="chassis-faint" d="M552 478 L552 515 M552 478 L552 385 L515 385" />
+                    <path class="chassis-faint" d="M420 478 L420 515 M420 478 L420 408" />
+                    <path class="chassis-faint" d="M488 478 L488 515 M352 478 L352 515" />
+                    <rect class="chassis-faint" x="318" y="138" width="204" height="172" stroke-dasharray="4 3" />
+                  </g>
+
+                  <g id="flows-layer">
+                    <path id="flow-gas" class="flow-path flow-orange" d="M420 512 L420 390 L420 296" />
+                    <path id="flow-primary-hot" class="flow-path flow-orange" d="M342 182 L308 182 L308 350 L288 350 L288 512" />
+                    <path id="flow-diverter-acs" class="flow-path flow-orange" d="M308 350 L368 350 L368 380" />
+                    <path id="flow-acs-out" class="flow-path flow-orange" d="M368 395 L352 395 L352 512" />
+                    <path id="flow-afs-in" class="flow-path flow-blue" d="M488 512 L488 395 L446 395" />
+                    <path id="flow-return" class="flow-path flow-blue" d="M552 512 L552 378 L516 378 L516 260 L495 260 L495 182" />
+                    <path id="flow-electric" class="flow-path flow-blue" d="M420 448 L365 448 L365 398 M420 448 L495 448 L495 395 M420 448 L560 448 L560 112 L465 112" />
+                    <path id="flow-bypass" class="flow-path flow-blue" d="M308 350 L516 350 L516 260" />
+
+                    <g id="flames-group" class="flow-flame">
+                      <path d="M356 264 Q361 244 366 264 Z" />
+                      <path d="M376 264 Q381 240 386 264 Z" />
+                      <path d="M396 264 Q401 238 406 264 Z" />
+                      <path d="M416 264 Q421 238 426 264 Z" />
+                      <path d="M436 264 Q441 240 446 264 Z" />
+                      <path d="M456 264 Q461 244 466 264 Z" />
+                    </g>
+                  </g>
+
+                  <g id="part-humos" class="part-group" data-part="humos" tabindex="0" role="button" aria-label="03 Evacuación y control de humos">
+                    <rect class="hit-area" x="330" y="24" width="180" height="106" />
+                    <g id="humos-forzado">
+                      <g class="sub-part sub-part-a" style="--tx-a: -28px; --ty-a: -18px;">
+                        <circle class="part-outline" cx="354" cy="94" r="14" />
+                        <circle class="part-detail" cx="354" cy="94" r="7" />
+                        <path class="part-detail" d="M368 94 L394 94" />
+                      </g>
+                      <g class="sub-part sub-part-b" style="--tx-b: 0px; --ty-b: 0px;">
+                        <path class="part-outline" d="M394 46 L446 46 L446 72 L462 84 L462 124 L378 124 L378 84 L394 72 Z" />
+                        <circle class="part-detail" cx="420" cy="96" r="18" />
+                        <circle class="part-detail" cx="420" cy="96" r="5" />
+                        <line class="part-detail" x1="406" y1="84" x2="434" y2="108" />
+                        <line class="part-detail" x1="434" y1="84" x2="406" y2="108" />
+                      </g>
+                      <g class="sub-part sub-part-c" style="--tx-c: 28px; --ty-c: -14px;">
+                        <rect class="part-outline" x="404" y="24" width="32" height="22" fill="url(#hatch)" />
+                        <line class="part-detail" x1="396" y1="24" x2="444" y2="24" />
+                      </g>
+                    </g>
+
+                    <g id="humos-natural" style="display: none;">
+                      <g class="sub-part sub-part-a" style="--tx-a: -26px; --ty-a: -12px;">
+                        <rect class="part-outline" x="346" y="72" width="22" height="14" />
+                        <text class="dim-text" x="357" y="82" text-anchor="middle">TH</text>
+                      </g>
+                      <g class="sub-part sub-part-b" style="--tx-b: 0px; --ty-b: 0px;">
+                        <path class="part-outline" d="M338 124 L366 76 L396 76 L396 42 L444 42 L444 76 L474 76 L502 124 Z" />
+                        <path class="part-detail" d="M366 106 L474 106" stroke-dasharray="3 2" />
+                      </g>
+                    </g>
+
+                    <g class="hover-callout">
+                      <polyline class="hover-leader" points="462,92 548,92 565,78" />
+                      <text class="callout-title" x="570" y="78">Evacuación de humos</text>
+                      <text class="callout-kicker" x="570" y="90">REF. 03 · SEGURIDAD TIRO</text>
+                    </g>
+                    <g class="explode-callouts">
+                      <line class="part-detail" x1="336" y1="78" x2="275" y2="78" />
+                      <text class="callout-kicker" x="270" y="70" text-anchor="end">PARTE A</text>
+                      <text class="callout-title" x="270" y="84" text-anchor="end">Presostato / Termostato</text>
+                      <line class="part-detail" x1="462" y1="98" x2="545" y2="98" />
+                      <text class="callout-kicker" x="550" y="92">PARTE B</text>
+                      <text class="callout-title" x="550" y="106">Electroventilador / Campana</text>
+                    </g>
+                  </g>
+
+                  <g id="part-intercambiador" class="part-group" data-part="intercambiador" tabindex="0" role="button" aria-label="02 Intercambiador primario de cobre">
+                    <rect class="hit-area" x="328" y="152" width="184" height="58" />
+                    <g class="sub-part sub-part-a" style="--tx-a: -26px; --ty-a: -14px;">
+                      <rect class="part-outline" x="332" y="160" width="16" height="22" />
+                      <circle class="part-detail" cx="340" cy="171" r="4" />
+                    </g>
+                    <g class="sub-part sub-part-b" style="--tx-b: 0px; --ty-b: 0px;">
+                      <rect class="part-outline" x="354" y="162" width="132" height="36" fill="url(#hatch)" />
+                      <line class="part-detail" x1="364" y1="162" x2="364" y2="198" />
+                      <line class="part-detail" x1="378" y1="162" x2="378" y2="198" />
+                      <line class="part-detail" x1="392" y1="162" x2="392" y2="198" />
+                      <line class="part-detail" x1="406" y1="162" x2="406" y2="198" />
+                      <line class="part-detail" x1="420" y1="162" x2="420" y2="198" />
+                      <line class="part-detail" x1="434" y1="162" x2="434" y2="198" />
+                      <line class="part-detail" x1="448" y1="162" x2="448" y2="198" />
+                      <line class="part-detail" x1="462" y1="162" x2="462" y2="198" />
+                      <line class="part-detail" x1="476" y1="162" x2="476" y2="198" />
+                    </g>
+                    <g class="sub-part sub-part-c" style="--tx-c: 26px; --ty-c: 10px;">
+                      <rect class="part-outline" x="490" y="166" width="14" height="18" />
+                      <line class="part-detail" x1="497" y1="166" x2="497" y2="156" />
+                    </g>
+
+                    <g class="hover-callout">
+                      <polyline class="hover-leader" points="354,174 282,174 265,160" />
+                      <text class="callout-title" x="260" y="160" text-anchor="end">Intercambiador primario</text>
+                      <text class="callout-kicker" x="260" y="172" text-anchor="end">REF. 02 · COBRE ALTO REND.</text>
+                    </g>
+                    <g class="explode-callouts">
+                      <line class="part-detail" x1="316" y1="158" x2="275" y2="158" />
+                      <text class="callout-kicker" x="270" y="150" text-anchor="end">PARTE A</text>
+                      <text class="callout-title" x="270" y="164" text-anchor="end">Termostato límite 100 °C</text>
+                      <line class="part-detail" x1="496" y1="192" x2="548" y2="192" />
+                      <text class="callout-kicker" x="554" y="186">PARTE C</text>
+                      <text class="callout-title" x="554" y="200">Sonda NTC calefacción</text>
+                    </g>
+                  </g>
+
+                  <g id="part-quemador" class="part-group" data-part="quemador" tabindex="0" role="button" aria-label="01 Quemador y monoelectrodo">
+                    <rect class="hit-area" x="342" y="246" width="156" height="58" />
+                    <g class="sub-part sub-part-a" style="--tx-a: 0px; --ty-a: -18px;">
+                      <rect class="part-outline" x="348" y="264" width="144" height="18" />
+                      <line class="part-detail" x1="362" y1="264" x2="362" y2="282" />
+                      <line class="part-detail" x1="382" y1="264" x2="382" y2="282" />
+                      <line class="part-detail" x1="402" y1="264" x2="402" y2="282" />
+                      <line class="part-detail" x1="422" y1="264" x2="422" y2="282" />
+                      <line class="part-detail" x1="442" y1="264" x2="442" y2="282" />
+                      <line class="part-detail" x1="462" y1="264" x2="462" y2="282" />
+                      <line class="part-detail" x1="482" y1="264" x2="482" y2="282" />
+                    </g>
+                    <g class="sub-part sub-part-b" style="--tx-b: -24px; --ty-b: 14px;">
+                      <rect class="part-outline" x="356" y="286" width="128" height="10" />
+                    </g>
+                    <g class="sub-part sub-part-c" style="--tx-c: 28px; --ty-c: -8px;">
+                      <path class="part-outline" d="M472 252 L486 252 L486 266 L472 266 Z" />
+                      <path class="part-detail" d="M472 258 L456 258 L452 252" />
+                    </g>
+
+                    <g class="hover-callout">
+                      <polyline class="hover-leader" points="492,272 548,272 565,258" />
+                      <text class="callout-title" x="570" y="258">Quemador multigas</text>
+                      <text class="callout-kicker" x="570" y="270">REF. 01 · ACERO INOX + ELECTRODO</text>
+                    </g>
+                    <g class="explode-callouts">
+                      <line class="part-detail" x1="348" y1="254" x2="275" y2="254" />
+                      <text class="callout-kicker" x="270" y="246" text-anchor="end">PARTE A</text>
+                      <text class="callout-title" x="270" y="260" text-anchor="end">Rampas de acero inox.</text>
+                      <line class="part-detail" x1="504" y1="252" x2="550" y2="252" />
+                      <text class="callout-kicker" x="555" y="246">PARTE C</text>
+                      <text class="callout-title" x="555" y="260">Monoelectrodo ionización</text>
+                    </g>
+                  </g>
+
+                  <g id="part-expansion" class="part-group" data-part="expansion" tabindex="0" role="button" aria-label="05 Vaso de expansión y seguridad">
+                    <rect class="hit-area" x="258" y="170" width="44" height="190" />
+                    <g class="sub-part sub-part-a" style="--tx-a: -22px; --ty-a: -10px;">
+                      <rect class="part-outline" x="262" y="178" width="30" height="118" rx="12" />
+                      <line class="part-detail" x1="262" y1="237" x2="292" y2="237" stroke-dasharray="3 2" />
+                      <text class="dim-text" x="277" y="214" text-anchor="middle">N2</text>
+                      <text class="dim-text" x="277" y="226" text-anchor="middle">1bar</text>
+                    </g>
+                    <g class="sub-part sub-part-b" style="--tx-b: -14px; --ty-b: 14px;">
+                      <circle class="part-outline" cx="277" cy="322" r="10" />
+                      <text class="dim-text" x="277" y="325" text-anchor="middle">P</text>
+                    </g>
+                    <g class="sub-part sub-part-c" style="--tx-c: 14px; --ty-c: 20px;">
+                      <polygon class="part-outline" points="270,350 284,350 277,364" />
+                    </g>
+
+                    <g class="hover-callout">
+                      <polyline class="hover-leader" points="262,232 232,232 220,218" />
+                      <text class="callout-title" x="215" y="218" text-anchor="end">Vaso de expansión</text>
+                      <text class="callout-kicker" x="215" y="230" text-anchor="end">REF. 05 · 7 LTS · 0,3 MPA</text>
+                    </g>
+                    <g class="explode-callouts">
+                      <line class="part-detail" x1="242" y1="218" x2="215" y2="218" />
+                      <text class="callout-kicker" x="210" y="210" text-anchor="end">PARTE A</text>
+                      <text class="callout-title" x="210" y="224" text-anchor="end">Membrana 7 Lts (1 bar)</text>
+                      <line class="part-detail" x1="258" y1="336" x2="215" y2="336" />
+                      <text class="callout-kicker" x="210" y="330" text-anchor="end">PARTE B</text>
+                      <text class="callout-title" x="210" y="344" text-anchor="end">Transductor 0,08–0,15 MPa</text>
+                    </g>
+                  </g>
+
+                  <g id="part-bomba" class="part-group" data-part="bomba" tabindex="0" role="button" aria-label="04 Bomba circuladora y by-pass">
+                    <rect class="hit-area" x="492" y="295" width="76" height="92" />
+                    <g class="sub-part sub-part-a" style="--tx-a: 18px; --ty-a: -16px;">
+                      <rect class="part-outline" x="522" y="300" width="14" height="16" />
+                    </g>
+                    <g class="sub-part sub-part-b" style="--tx-b: 18px; --ty-b: 0px;">
+                      <circle class="part-outline" cx="530" cy="342" r="22" />
+                      <circle class="part-detail" cx="530" cy="342" r="10" />
+                      <polygon class="part-detail" points="524,335 538,342 524,349" />
+                    </g>
+                    <g class="sub-part sub-part-c" style="--tx-c: -18px; --ty-c: 14px;">
+                      <rect class="part-outline" x="496" y="366" width="22" height="12" />
+                      <line class="part-detail" x1="500" y1="372" x2="514" y2="372" />
+                    </g>
+
+                    <g class="hover-callout">
+                      <polyline class="hover-leader" points="552,342 586,342 598,328" />
+                      <text class="callout-title" x="602" y="328">Bomba circuladora</text>
+                      <text class="callout-kicker" x="602" y="340">REF. 04 · 3 VELOCIDADES</text>
+                    </g>
+                    <g class="explode-callouts">
+                      <line class="part-detail" x1="554" y1="308" x2="596" y2="308" />
+                      <text class="callout-kicker" x="600" y="302">PARTE A</text>
+                      <text class="callout-title" x="600" y="316">Purgador automático</text>
+                      <line class="part-detail" x1="566" y1="342" x2="596" y2="342" />
+                      <text class="callout-kicker" x="600" y="336">PARTE B</text>
+                      <text class="callout-title" x="600" y="350">Rotor 3 velocidades</text>
+                    </g>
+                  </g>
+
+                  <g id="part-acs" class="part-group" data-part="acs" tabindex="0" role="button" aria-label="07 Circuito de agua caliente sanitaria">
+                    <rect class="hit-area" x="344" y="330" width="128" height="72" />
+                    <g class="sub-part sub-part-a" style="--tx-a: -22px; --ty-a: -12px;">
+                      <rect class="part-outline" x="348" y="336" width="26" height="24" />
+                      <circle class="part-detail" cx="361" cy="348" r="5" />
+                    </g>
+                    <g class="sub-part sub-part-b" style="--tx-b: 0px; --ty-b: 12px;">
+                      <rect class="part-outline" x="382" y="354" width="66" height="28" fill="url(#hatch)" />
+                      <line class="part-detail" x1="392" y1="354" x2="392" y2="382" />
+                      <line class="part-detail" x1="404" y1="354" x2="404" y2="382" />
+                      <line class="part-detail" x1="416" y1="354" x2="416" y2="382" />
+                      <line class="part-detail" x1="428" y1="354" x2="428" y2="382" />
+                    </g>
+                    <g class="sub-part sub-part-c" style="--tx-c: 22px; --ty-c: 14px;">
+                      <rect class="part-outline" x="454" y="362" width="18" height="22" />
+                      <line class="part-detail" x1="463" y1="366" x2="463" y2="380" />
+                    </g>
+
+                    <g class="hover-callout">
+                      <polyline class="hover-leader" points="415,354 415,320 558,320" />
+                      <text class="callout-title" x="564" y="320">Circuito sanitario (ACS)</text>
+                      <text class="callout-kicker" x="564" y="332">REF. 07 · PLACAS INOX + DESVIADORA</text>
+                    </g>
+                    <g class="explode-callouts">
+                      <line class="part-detail" x1="336" y1="340" x2="275" y2="340" />
+                      <text class="callout-kicker" x="270" y="334" text-anchor="end">PARTE A</text>
+                      <text class="callout-title" x="270" y="348" text-anchor="end">Válvula desviadora</text>
+                      <line class="part-detail" x1="484" y1="382" x2="548" y2="382" />
+                      <text class="callout-kicker" x="554" y="376">PARTE C</text>
+                      <text class="callout-title" x="554" y="390">Flujostato y filtro ACS</text>
+                    </g>
+                  </g>
+
+                  <g id="part-gas-control" class="part-group" data-part="gas-control" tabindex="0" role="button" aria-label="06 Válvula de gas y tablero digital">
+                    <rect class="hit-area" x="326" y="402" width="188" height="72" />
+                    <g class="sub-part sub-part-a" style="--tx-a: -22px; --ty-a: -10px;">
+                      <rect class="part-outline" x="396" y="404" width="48" height="24" />
+                      <circle class="part-detail" cx="410" cy="416" r="5" />
+                      <rect class="part-detail" x="424" y="410" width="12" height="12" />
+                    </g>
+                    <g class="sub-part sub-part-b" style="--tx-b: 0px; --ty-b: 12px;">
+                      <rect class="part-outline" x="342" y="434" width="156" height="36" />
+                      <circle class="part-detail" cx="358" cy="452" r="9" />
+                      <rect class="part-detail" x="382" y="440" width="66" height="24" />
+                      <text class="dim-text" x="415" y="455" text-anchor="middle" id="svg-display-readout">88°C</text>
+                      <rect class="part-detail" x="460" y="442" width="10" height="8" />
+                      <rect class="part-detail" x="476" y="442" width="10" height="8" />
+                    </g>
+
+                    <g class="hover-callout">
+                      <polyline class="hover-leader" points="498,452 550,452 565,438" />
+                      <text class="callout-title" x="570" y="438">Válvula de gas y Placa</text>
+                      <text class="callout-kicker" x="570" y="450">REF. 06 · MODULACIÓN + DISPLAY</text>
+                    </g>
+                    <g class="explode-callouts">
+                      <line class="part-detail" x1="382" y1="408" x2="275" y2="408" />
+                      <text class="callout-kicker" x="270" y="402" text-anchor="end">PARTE A</text>
+                      <text class="callout-title" x="270" y="416" text-anchor="end">Válvula de gas modulante</text>
+                      <line class="part-detail" x1="498" y1="458" x2="548" y2="458" />
+                      <text class="callout-kicker" x="554" y="452">PARTE B</text>
+                      <text class="callout-title" x="554" y="466">Computadora y display</text>
+                    </g>
+                  </g>
+                </g>
+              </g>
+
+              <g id="xray-ring" class="xray-ring" aria-hidden="true">
+                <circle id="xray-ring-circle" cx="420" cy="280" r="105" fill="none" stroke="#1A1A1A" stroke-width="1.5" />
+                <circle id="xray-ring-inner" cx="420" cy="280" r="101" fill="none" stroke="#1F5BFF" stroke-width="0.7" stroke-dasharray="4 4" />
+              </g>
+            </svg>
+
+            <div id="tour-bar" class="tour-bar" hidden>
+              <span id="tour-step-label">RECORRIDO 01 / 07</span>
+              <button type="button" id="tour-prev" class="tour-nav-btn" aria-label="Pieza anterior">←</button>
+              <button type="button" id="tour-next" class="tour-nav-btn" aria-label="Siguiente pieza">→</button>
+              <button type="button" id="tour-exit" class="tour-nav-btn" aria-label="Salir del recorrido">ESC</button>
+            </div>
+          </div>
+
+          <div class="canvas-foot">
+            <span id="flow-status-text"><strong>FLUJO EN REPOSO</strong> · Elige uno de los cuatro momentos abajo para ver cómo recorren la caldera el gas, el agua y la electricidad.</span>
+            <span class="mono" id="canvas-part-count">7 BLOQUES EN LÁMINA</span>
+          </div>
+        </section>
+
+        <aside class="panel-right" aria-label="Ficha de taller" aria-live="polite">
+          <div class="panel-header">
+            <span>FICHA DE TALLER</span>
+            <span class="mono" id="workshop-variant-tag">TIRO FORZADO · ACS</span>
+          </div>
+
+          <div class="workshop-body">
+            <div>
+              <div class="ref-row">
+                <span class="ref-badge">
+                  <span class="dot dot-orange" aria-hidden="true"></span>
+                  <span id="ws-ref">REF. 01 · BLOQUE TÉRMICO</span>
+                </span>
+                <button type="button" id="btn-close-explode" class="close-explode-btn" hidden>× CERRAR DESPIECE</button>
+              </div>
+              <h2 class="piece-heading" id="ws-title">Quemador y monoelectrodo</h2>
+              <div class="piece-manual-code" id="ws-manual-ref">Manual Caldaia · Pos. 15 y 16 · Acero inoxidable multigas</div>
+            </div>
+
+            <section class="workshop-section">
+              <div class="section-label"><span>01 · QUÉ ES</span></div>
+              <p class="what-text" id="ws-what"></p>
+            </section>
+
+            <section class="workshop-section">
+              <div class="section-label">
+                <span>02 · CÓMO FUNCIONA EN TRES PASOS</span>
+                <span>ESQUEMA</span>
+              </div>
+              <div class="steps-diagrams" id="ws-diagrams"></div>
+              <ol class="steps-list" id="ws-steps"></ol>
+            </section>
+
+            <section class="workshop-section">
+              <div class="section-label"><span>03 · AVERÍAS HABITUALES Y AVISOS</span></div>
+              <div class="fault-block">
+                <h3 class="fault-subtitle">QUÉ SUELE FALLAR</h3>
+                <p class="fault-copy" id="ws-fault-cause"></p>
+              </div>
+              <div class="fault-block">
+                <h3 class="fault-subtitle">CÓMO TE AVISA</h3>
+                <p class="fault-copy" id="ws-fault-notice"></p>
+                <div class="error-codes" id="ws-error-codes"></div>
+              </div>
+            </section>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="bottombar" aria-label="Simulación de flujos">
+        <div class="bottom-intro">
+          <span class="bottom-kicker">SIMULACIÓN DE FLUJOS</span>
+          <h2 class="bottom-heading">Cuatro momentos de uso</h2>
+          <button type="button" id="btn-reset-flow" class="reset-flow-btn" hidden>VOLVER A REPOSO</button>
+        </div>
+
+        <button type="button" class="moment-btn" data-moment="encendido" aria-pressed="false">
+          <div class="moment-head">
+            <span class="moment-title"><span class="moment-num">01</span>Encendido</span>
+            <span class="variant-dots" aria-hidden="true">
+              <span class="dot dot-orange"></span>
+              <span class="dot dot-blue"></span>
+            </span>
+          </div>
+          <p class="moment-desc">La placa verifica tiro y presión; el monoelectrodo da chispa hasta 3 veces y abre gas.</p>
+        </button>
+
+        <button type="button" class="moment-btn" data-moment="calefaccion" aria-pressed="false">
+          <div class="moment-head">
+            <span class="moment-title"><span class="moment-num">02</span>Calefacción</span>
+            <span class="variant-dots" aria-hidden="true">
+              <span class="dot dot-orange"></span>
+              <span class="dot dot-blue"></span>
+            </span>
+          </div>
+          <p class="moment-desc">La bomba de 3 velocidades impulsa agua a 40–85 °C (o 30–50 °C en piso radiante) y retorna.</p>
+        </button>
+
+        <button type="button" class="moment-btn" data-moment="acs" aria-pressed="false">
+          <div class="moment-head">
+            <span class="moment-title"><span class="moment-num">03</span>Agua caliente (ACS)</span>
+            <span class="variant-dots" aria-hidden="true">
+              <span class="dot dot-orange"></span>
+              <span class="dot dot-blue"></span>
+            </span>
+          </div>
+          <p class="moment-desc">El flujostato detecta el grifo abierto; la desviadora prioriza el intercambiador a placas.</p>
+        </button>
+
+        <button type="button" class="moment-btn" data-moment="seguridad" aria-pressed="false">
+          <div class="moment-head">
+            <span class="moment-title"><span class="moment-num">04</span>Bloqueo / Seguridad</span>
+            <span class="variant-dots" aria-hidden="true">
+              <span class="dot dot-blue"></span>
+              <span class="dot dot-orange"></span>
+            </span>
+          </div>
+          <p class="moment-desc">Corta gas ante E01–E10 o > 100 °C. En espera protege contra heladas a 7 °C y 5 °C.</p>
+        </button>
+      </footer>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- LÁMINA 02: INSTALACIÓN, PLANTILLA Y CONEXIONES (Secciones 5.1-5.9)  -->
+    <!-- =================================================================== -->
+    <div id="view-instalacion" class="sheet-view" hidden>
+      <main class="workspace">
+        <aside class="panel-left" aria-label="Fases de instalación">
+          <div class="panel-header">
+            <span>SECCIÓN 5 · INSTALACIÓN</span>
+            <span class="mono">06 BLOQUES</span>
+          </div>
+          <div class="variant-list" role="group" aria-label="Seleccionar bloque de instalación">
+            <button type="button" class="variant-btn inst-btn" data-inst="lugar" aria-pressed="false">
+              <div class="variant-head">
+                <span class="variant-name">I. Lugar y Normas</span>
+                <span class="variant-dots"><span class="dot dot-orange"></span><span class="dot dot-blue"></span></span>
+              </div>
+              <div class="variant-models">ENARGAS · Subsuelos GL · Nichos · CO</div>
+              <div class="variant-foot"><span>SECC. 5.1</span><span>PÁG. 11</span></div>
+            </button>
+
+            <button type="button" class="variant-btn inst-btn" data-inst="plantilla" aria-pressed="true">
+              <div class="variant-head">
+                <span class="variant-name">II. Fijación y Plantilla</span>
+                <span class="variant-dots"><span class="dot dot-blue"></span></span>
+              </div>
+              <div class="variant-models">400 × 770 · 372 mm · 65/67 · T. Nat / Forz</div>
+              <div class="variant-foot"><span>SECC. 5.2 – 5.4</span><span>PÁGS. 11–12</span></div>
+            </button>
+
+            <button type="button" class="variant-btn inst-btn" data-inst="hidraulica" aria-pressed="false">
+              <div class="variant-head">
+                <span class="variant-name">III. Conexión Hidráulica</span>
+                <span class="variant-dots"><span class="dot dot-blue"></span><span class="dot dot-orange"></span></span>
+              </div>
+              <div class="variant-models">Kits 3/4" · 1/2" ACS · Llenado · Filtro Y</div>
+              <div class="variant-foot"><span>SECC. 5.5</span><span>PÁGS. 13–14</span></div>
+            </button>
+
+            <button type="button" class="variant-btn inst-btn" data-inst="gas" aria-pressed="false">
+              <div class="variant-head">
+                <span class="variant-name">IV. Conexión de Gas</span>
+                <span class="variant-dots"><span class="dot dot-orange"></span></span>
+              </div>
+              <div class="variant-models">Kit 3/4" · Ø18 · Virola · Purga y estang.</div>
+              <div class="variant-foot"><span>SECC. 5.6</span><span>PÁG. 14</span></div>
+            </button>
+
+            <button type="button" class="variant-btn inst-btn" data-inst="electrica" aria-pressed="false">
+              <div class="variant-head">
+                <span class="variant-name">V. Eléctrica y Term.</span>
+                <span class="variant-dots"><span class="dot dot-blue"></span><span class="dot dot-orange"></span></span>
+              </div>
+              <div class="variant-models">220V F-N-T · 3A · Termostato sin 220V</div>
+              <div class="variant-foot"><span>SECC. 5.7 – 5.8</span><span>PÁGS. 14–15</span></div>
+            </button>
+
+            <button type="button" class="variant-btn inst-btn" data-inst="llenado" aria-pressed="false">
+              <div class="variant-head">
+                <span class="variant-name">VI. Llenado Circuito</span>
+                <span class="variant-dots"><span class="dot dot-blue"></span></span>
+              </div>
+              <div class="variant-models">≤ 35 °C · 0,08–0,2 MPa · Grifo cerrado</div>
+              <div class="variant-foot"><span>SECC. 5.9</span><span>PÁG. 15</span></div>
+            </button>
+          </div>
+        </aside>
+
+        <section class="panel-center" aria-label="Plano de instalación y despiece de conexiones">
+          <div class="canvas-subbar">
+            <div class="canvas-meta">
+              <span id="inst-fig-code">FIG. 5.3 / 5.4 · PLANTILLA DE INSTALACIÓN Y COTAS EN MILÍMETROS</span>
+            </div>
+            <div class="part-pills" id="inst-submode-bar"></div>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="inst-svg" class="stage-svg" viewBox="0 0 840 540" role="img" aria-label="Plano técnico de instalación de caldera Caldaia">
+              <!-- VIEW 5.1: LUGAR DE INSTALACIÓN Y RESTRICCIONES -->
+              <g id="inst-svg-lugar" style="display: none;">
+                <text class="callout-kicker" x="70" y="45">REGLAS DE UBICACIÓN Y PRESIÓN DE ENTRADA · SECC. 5.1 (PÁG. 11)</text>
+                <!-- Prohibited Niche / Cabinet -->
+                <rect x="70" y="75" width="210" height="190" fill="url(#hatch)" stroke="#D9480F" stroke-width="1.3" />
+                <rect x="115" y="105" width="120" height="130" fill="#EFEBE3" stroke="#1A1A1A" />
+                <line x1="80" y1="85" x2="270" y2="255" stroke="#D9480F" stroke-width="2" />
+                <line x1="270" y1="85" x2="80" y2="255" stroke="#D9480F" stroke-width="2" />
+                <text class="callout-title" x="175" y="286" text-anchor="middle">Prohibido nichos o muebles</text>
+                <text class="dim-text" x="175" y="302" text-anchor="middle">Impiden entrada de aire al quemador</text>
+
+                <!-- Prohibited GL in Basements -->
+                <rect x="315" y="75" width="210" height="190" fill="none" stroke="#1A1A1A" />
+                <line x1="315" y1="150" x2="525" y2="150" stroke="#1A1A1A" stroke-width="1.5" />
+                <text class="dim-text" x="420" y="140" text-anchor="middle">NIVEL DE PISO EXTERIOR</text>
+                <rect x="345" y="165" width="150" height="85" fill="rgba(217,72,15,0.08)" stroke="#D9480F" />
+                <text class="callout-kicker" x="420" y="198" text-anchor="middle" style="fill:#D9480F;">SUBSUELO · PROHIBIDO GL</text>
+                <text class="dim-text" x="420" y="220" text-anchor="middle">Gas licuado no en subsuelos</text>
+                <text class="callout-title" x="420" y="286" text-anchor="middle">Locales y Tiro Natural</text>
+                <text class="dim-text" x="420" y="302" text-anchor="middle">Preferible local no habitado · Detector CO</text>
+
+                <!-- Water Pressure Regulator > 4.5 bar -->
+                <rect x="560" y="75" width="215" height="190" fill="none" stroke="#1F5BFF" />
+                <text class="callout-kicker" x="667" y="102" text-anchor="middle" style="fill:#1F5BFF;">ENTRADA AGUA FRÍA</text>
+                <line x1="585" y1="165" x2="750" y2="165" stroke="#1F5BFF" stroke-width="2.5" />
+                <polygon points="645,148 690,148 667,182" fill="#EFEBE3" stroke="#1A1A1A" stroke-width="1.3" />
+                <text class="dim-text" x="667" y="205" text-anchor="middle">Válvula reductora a 0,45 MPa</text>
+                <text class="dim-text" x="667" y="222" text-anchor="middle">Si red &gt; 4,5 bar</text>
+                <text class="callout-title" x="667" y="286" text-anchor="middle">Presión máx. 0,45 MPa</text>
+                <text class="dim-text" x="667" y="302" text-anchor="middle">No manipular dispositivos de seguridad</text>
+
+                <!-- Summary Matrix Bottom -->
+                <rect x="70" y="335" width="705" height="150" fill="none" stroke="#1A1A1A" />
+                <text class="callout-kicker" x="90" y="362">RESPONSABILIDAD Y NORMATIVA OBLIGATORIA</text>
+                <text class="dim-text" x="90" y="388">• Instalador matriculado de gas según disposiciones de ENARGAS, provinciales y municipales.</text>
+                <text class="dim-text" x="90" y="410">• Tiro natural (Xa30 / Xa30 City): prohibido sobre piletas, cocinas, lavabos, baños, dormitorios o pasos.</text>
+                <text class="dim-text" x="90" y="432">• Si se instala en local habitado: altamente recomendable colocar detector de CO y de Gas.</text>
+                <text class="dim-text" x="90" y="454">• Cualquier manipulación de los dispositivos de seguridad entraña un grave riesgo para la salud.</text>
+              </g>
+
+              <!-- VIEW 5.2 - 5.4: PLANTILLA 400 x 770 + VISTA LATERAL -->
+              <g id="inst-svg-plantilla">
+                <!-- Clearances -->
+                <line class="dim-line" x1="80" y1="30" x2="540" y2="30" stroke-dasharray="4 3" />
+                <text class="dim-text" x="310" y="22" text-anchor="middle">MÍNIMO 50 CM LIBRE POR ARRIBA DE LA CALDERA</text>
+                <line class="dim-line" x1="310" y1="30" x2="310" y2="75" />
+
+                <line class="dim-line" x1="80" y1="498" x2="540" y2="498" stroke-dasharray="4 3" />
+                <text class="dim-text" x="310" y="514" text-anchor="middle">MÍNIMO 40 CM LIBRE DE OBSTÁCULOS DEBAJO DE LA CALDERA</text>
+                <line class="dim-line" x1="310" y1="435" x2="310" y2="498" />
+
+                <!-- Width 400 / Center 200 -->
+                <line class="dim-line" x1="160" y1="54" x2="460" y2="54" />
+                <line class="dim-line" x1="160" y1="46" x2="160" y2="62" />
+                <line class="dim-line" x1="460" y1="46" x2="460" y2="62" />
+                <rect x="275" y="45" width="70" height="15" fill="#EFEBE3" />
+                <text class="dim-text" x="310" y="56" text-anchor="middle">400 MM</text>
+
+                <!-- Height 770 -->
+                <line class="dim-line" x1="120" y1="75" x2="120" y2="435" />
+                <line class="dim-line" x1="112" y1="75" x2="128" y2="75" />
+                <line class="dim-line" x1="112" y1="435" x2="128" y2="435" />
+                <rect x="90" y="242" width="60" height="18" fill="#EFEBE3" />
+                <text class="dim-text" x="120" y="254" text-anchor="middle">770 MM</text>
+
+                <!-- Boiler front contour -->
+                <rect x="160" y="75" width="300" height="360" fill="none" stroke="#1A1A1A" stroke-width="1.3" stroke-dasharray="5 3" />
+                <text class="callout-kicker" x="310" y="135" text-anchor="middle">VISTA FRONTAL</text>
+
+                <!-- Top flue axis (200 mm) -->
+                <circle cx="310" cy="75" r="24" fill="#EFEBE3" stroke="#1A1A1A" stroke-width="1.2" />
+                <line x1="310" y1="42" x2="310" y2="108" stroke="#1F5BFF" stroke-width="0.8" stroke-dasharray="3 2" />
+                <text class="dim-text" x="342" y="72" id="inst-flue-front-label">Salida 6" (Xa30) / 5" (City)</text>
+
+                <!-- Wall anchor holes 372 mm, 15 mm from top -->
+                <line x1="176" y1="102" x2="444" y2="102" stroke="#1F5BFF" stroke-width="0.9" />
+                <circle cx="176" cy="102" r="5" fill="#EFEBE3" stroke="#1A1A1A" stroke-width="1.4" />
+                <circle cx="444" cy="102" r="5" fill="#EFEBE3" stroke="#1A1A1A" stroke-width="1.4" />
+                <rect x="235" y="94" width="150" height="15" fill="#EFEBE3" />
+                <text class="dim-text" x="310" y="105" text-anchor="middle">372 MM (TARUGOS Ø10 MM)</text>
+
+                <!-- Thermostat cable entry (68 mm from left, 80 mm height) -->
+                <circle cx="212" cy="378" r="5" fill="#EFEBE3" stroke="#1F5BFF" stroke-width="1.5" />
+                <polyline points="212,378 135,355 95,355" fill="none" stroke="#1F5BFF" stroke-width="1" />
+                <text class="dim-text" x="90" y="352" text-anchor="end">Termostato</text>
+                <text class="dim-text" x="90" y="365" text-anchor="end">X:68 · H:80</text>
+
+                <!-- 5 Bottom Pipe Connections (65 / 67 / 67 / 65 mm, 15 mm from bottom) -->
+                <circle cx="208" cy="422" r="6" fill="#D9480F" />
+                <circle cx="258" cy="422" r="6" fill="#D9480F" />
+                <circle cx="310" cy="422" r="6" fill="#D9480F" />
+                <circle cx="362" cy="422" r="6" fill="#1F5BFF" />
+                <circle cx="412" cy="422" r="6" fill="#1F5BFF" />
+
+                <polyline points="208,428 208,462 150,462" fill="none" stroke="#D9480F" stroke-width="1" />
+                <text class="dim-text" x="145" y="465" text-anchor="end">Mandada 3/4"</text>
+                <polyline points="258,428 258,478 180,478" fill="none" stroke="#D9480F" stroke-width="1" />
+                <text class="dim-text" x="175" y="481" text-anchor="end">Salida ACS 1/2"</text>
+                <line x1="310" y1="428" x2="310" y2="476" stroke="#D9480F" stroke-width="1" />
+                <text class="dim-text" x="310" y="488" text-anchor="middle">Gas 3/4"</text>
+                <polyline points="362,428 362,478 442,478" fill="none" stroke="#1F5BFF" stroke-width="1" />
+                <text class="dim-text" x="447" y="481">AFS 1/2"</text>
+                <polyline points="412,428 412,462 465,462" fill="none" stroke="#1F5BFF" stroke-width="1" />
+                <text class="dim-text" x="470" y="465">Retorno 3/4"</text>
+
+                <text class="dim-text" x="233" y="410" text-anchor="middle">65</text>
+                <text class="dim-text" x="284" y="410" text-anchor="middle">67</text>
+                <text class="dim-text" x="336" y="410" text-anchor="middle">67</text>
+                <text class="dim-text" x="387" y="410" text-anchor="middle">65</text>
+
+                <!-- RIGHT SIDE: VISTA LATERAL (5.3 vs 5.4) -->
+                <g id="inst-lateral-natural">
+                  <text class="callout-kicker" x="670" y="75" text-anchor="middle">VISTA LATERAL · SECC. 5.3</text>
+                  <rect x="575" y="140" width="28" height="220" fill="url(#hatch)" stroke="#1A1A1A" />
+                  <rect x="603" y="160" width="135" height="190" fill="none" stroke="#1A1A1A" stroke-width="1.2" />
+                  <rect x="650" y="135" width="46" height="25" fill="#EFEBE3" stroke="#1A1A1A" />
+                  <line class="dim-line" x1="575" y1="115" x2="673" y2="115" />
+                  <text class="dim-text" x="624" y="109" text-anchor="middle">215 MM</text>
+                  <text class="dim-text" x="670" y="372" text-anchor="middle">Tiro Natural (vertical)</text>
+                </g>
+
+                <g id="inst-lateral-forzado" style="display: none;">
+                  <text class="callout-kicker" x="670" y="75" text-anchor="middle">VISTA LATERAL · SECC. 5.4</text>
+                  <!-- Coaxial lateral -->
+                  <rect x="560" y="135" width="24" height="145" fill="url(#hatch)" stroke="#1A1A1A" />
+                  <rect x="584" y="155" width="110" height="125" fill="none" stroke="#1A1A1A" />
+                  <path d="M645 155 L645 125 L548 125" fill="none" stroke="#1A1A1A" stroke-width="14" />
+                  <path d="M645 155 L645 125 L548 125" fill="none" stroke="#EFEBE3" stroke-width="8" />
+                  <text class="dim-text" x="645" y="105" text-anchor="middle">Coaxial Ø60/100 · 160 mm · H:95 mm</text>
+                  <!-- Forzado lateral -->
+                  <rect x="560" y="315" width="24" height="145" fill="url(#hatch)" stroke="#1A1A1A" />
+                  <rect x="584" y="335" width="110" height="125" fill="none" stroke="#1A1A1A" />
+                  <path d="M645 335 L645 305 L548 305" fill="none" stroke="#D9480F" stroke-width="10" />
+                  <text class="dim-text" x="645" y="294" text-anchor="middle">Tiro Forzado Ø80 · 160 mm · H:160 mm</text>
+                </g>
+              </g>
+
+              <!-- VIEW 5.5: KITS HIDRÁULICOS (Calefacción 3/4, Sanitaria 1/2, Llenado 1/2) -->
+              <g id="inst-svg-hidraulica" style="display: none;">
+                <text class="callout-kicker" x="75" y="55" id="kit-svg-heading">KIT DE CONEXIÓN PARA AGUA DE CALEFACCIÓN (CANT: 2) · SECC. 5.5</text>
+                <!-- Common exploded elbow geometry -->
+                <rect x="85" y="88" width="52" height="22" fill="url(#hatch)" stroke="#1A1A1A" />
+                <text class="dim-text" x="150" y="102" id="kit-p1">Conexión 3/4" en caldera</text>
+
+                <line x1="85" y1="126" x2="137" y2="126" stroke="#1F5BFF" stroke-width="3.5" />
+                <text class="dim-text" x="150" y="130">Junta de fibra</text>
+
+                <rect x="90" y="142" width="42" height="16" fill="#EFEBE3" stroke="#1A1A1A" />
+                <text class="dim-text" x="150" y="154" id="kit-p2">Tuerca 3/4" con asiento plano</text>
+
+                <path d="M111 158 L111 225 Q111 255 142 255 L295 255" fill="none" stroke="#1A1A1A" stroke-width="16" />
+                <path d="M111 158 L111 225 Q111 255 142 255 L295 255" fill="none" stroke="#EFEBE3" stroke-width="11" />
+                <text class="dim-text" x="215" y="232" text-anchor="middle" id="kit-p3">Caño Ø18 de cobre</text>
+
+                <rect x="315" y="238" width="26" height="34" fill="#EFEBE3" stroke="#1A1A1A" />
+                <text class="dim-text" x="328" y="295" text-anchor="middle" id="kit-p4">Tuerca 3/4" cónica</text>
+
+                <line x1="365" y1="234" x2="365" y2="276" stroke="#1A1A1A" stroke-width="2.2" stroke-dasharray="7 3" />
+                <text class="dim-text" x="365" y="312" text-anchor="middle">Arandela partida</text>
+
+                <line x1="395" y1="234" x2="395" y2="276" stroke="#1A1A1A" stroke-width="1.6" />
+                <text class="dim-text" x="395" y="224" text-anchor="middle">Arandela sep.</text>
+
+                <ellipse cx="425" cy="255" rx="5" ry="17" fill="none" stroke="#1F5BFF" stroke-width="2.2" />
+                <text class="dim-text" x="425" y="295" text-anchor="middle">O'Ring</text>
+
+                <rect x="455" y="236" width="70" height="38" fill="url(#hatch)" stroke="#1A1A1A" />
+                <text class="dim-text" x="490" y="295" text-anchor="middle" id="kit-p5">Entrerrosca 3/4"×3/4"</text>
+
+                <rect x="550" y="238" width="54" height="34" fill="none" stroke="#1A1A1A" />
+                <text class="dim-text" x="577" y="295" text-anchor="middle" id="kit-p6">Cupla 3/4"</text>
+
+                <text class="callout-kicker" x="640" y="260">A LA INSTALACIÓN →</text>
+
+                <!-- Bottom Mandatory Hydraulic Rules Box -->
+                <rect x="75" y="345" width="690" height="135" fill="none" stroke="#1A1A1A" />
+                <text class="callout-kicker" x="95" y="370">CONDICIONES OBLIGATORIAS DE CONEXIÓN HIDRÁULICA (SECC. 5.5)</text>
+                <text class="dim-text" x="95" y="395">1. Limpiar previamente toda la instalación para eliminar impurezas en cañerías y/o radiadores.</text>
+                <text class="dim-text" x="95" y="416">2. Conectar la salida de la válvula de seguridad (3 bar) a la cañería de desagote (obligatorio).</text>
+                <text class="dim-text" x="95" y="437">3. Colocar válvulas de cierre total de paso en el circuito de calefacción.</text>
+                <text class="dim-text" x="95" y="458">4. Se recomienda instalar un filtro "Y" con malla de acero inoxidable en el circuito de calefacción.</text>
+              </g>
+
+              <!-- VIEW 5.6: KIT DE GAS Y 7 PASOS -->
+              <g id="inst-svg-gas" style="display: none;">
+                <text class="callout-kicker" x="75" y="55">KIT DE CONEXIÓN PARA GAS (CANT: 1) · SECC. 5.6 (PÁG. 14)</text>
+                <rect x="85" y="88" width="52" height="22" fill="url(#hatch)" stroke="#D9480F" />
+                <text class="dim-text" x="150" y="102">Conexión 3/4" en caldera</text>
+                <line x1="85" y1="126" x2="137" y2="126" stroke="#D9480F" stroke-width="3.5" />
+                <text class="dim-text" x="150" y="130">Junta de fibra</text>
+                <rect x="90" y="142" width="42" height="16" fill="#EFEBE3" stroke="#1A1A1A" />
+                <text class="dim-text" x="150" y="154">Tuerca 3/4" asiento plano</text>
+
+                <path d="M111 158 L111 225 Q111 255 142 255 L295 255" fill="none" stroke="#1A1A1A" stroke-width="16" />
+                <path d="M111 158 L111 225 Q111 255 142 255 L295 255" fill="none" stroke="#EFEBE3" stroke-width="11" />
+                <text class="dim-text" x="215" y="232" text-anchor="middle">Caño Ø18 de cobre</text>
+
+                <rect x="315" y="238" width="26" height="34" fill="#EFEBE3" stroke="#1A1A1A" />
+                <text class="dim-text" x="328" y="295" text-anchor="middle">Tuerca 3/4" cónica</text>
+
+                <polygon points="368,238 386,244 386,266 368,272" fill="none" stroke="#D9480F" stroke-width="2" />
+                <text class="callout-kicker" x="377" y="295" text-anchor="middle" style="fill:#D9480F;">VIROLA</text>
+
+                <rect x="415" y="236" width="60" height="38" fill="url(#hatch)" stroke="#1A1A1A" />
+                <text class="dim-text" x="445" y="295" text-anchor="middle">Entrerrosca 3/4"×3/4"</text>
+                <rect x="500" y="238" width="54" height="34" fill="none" stroke="#1A1A1A" />
+                <text class="dim-text" x="527" y="295" text-anchor="middle">Cupla 3/4"</text>
+                <text class="callout-kicker" x="580" y="260">A LA INSTALACIÓN →</text>
+
+                <rect x="75" y="340" width="690" height="145" fill="none" stroke="#D9480F" />
+                <text class="callout-kicker" x="95" y="365" style="fill:#D9480F;">SECUENCIA OBLIGATORIA DE CONEXIÓN DE GAS (7 PASOS)</text>
+                <text class="dim-text" x="95" y="388">1. Limpiar cañería de gas · 2. Alimentar con diámetro ≥ al de caldera · 3. Revisar estado dentro y fuera</text>
+                <text class="dim-text" x="95" y="410">4. Colocar válvula de desconexión · 5. Conectar línea · 6. Abrir válvula y purgar el aire remanente</text>
+                <text class="dim-text" x="95" y="432">7. Verificar estanqueidad de la conexión · Alimentación: GN 180 mm.c.a. / GL 280 mm.c.a.</text>
+              </g>
+
+              <!-- VIEW 5.7 - 5.8: ELÉCTRICA Y TERMOSTATO -->
+              <g id="inst-svg-electrica" style="display: none;">
+                <text class="callout-kicker" x="80" y="55">CASO A · TERMOSTATO 220V (CONTACTO SECO)</text>
+                <rect x="115" y="75" width="165" height="205" fill="none" stroke="#1A1A1A" stroke-width="1.2" />
+                <text class="dim-text" x="197" y="98" text-anchor="middle">CALDERA CALDAIA</text>
+                <path d="M280 245 L335 245 L335 190" fill="none" stroke="#1A1A1A" stroke-width="1.4" />
+                <circle cx="335" cy="176" r="14" fill="#EFEBE3" stroke="#1A1A1A" />
+                <text class="dim-text" x="335" y="155" text-anchor="middle">220V F-N-T</text>
+
+                <rect x="85" y="325" width="120" height="62" fill="#F4F1EA" stroke="#1F5BFF" stroke-width="1.3" />
+                <text class="dim-text" x="145" y="344" text-anchor="middle">TERMOSTATO 220V</text>
+                <circle cx="122" cy="367" r="3" fill="#1A1A1A" />
+                <circle cx="152" cy="367" r="3" fill="#1A1A1A" />
+                <line x1="122" y1="367" x2="148" y2="355" stroke="#D9480F" stroke-width="1.6" />
+                <path d="M122 367 L122 280 L155 280" fill="none" stroke="#1F5BFF" stroke-width="1.4" />
+                <path d="M152 367 L152 295 L170 295 L170 280" fill="none" stroke="#1F5BFF" stroke-width="1.4" />
+                <path d="M100 387 L100 422 M185 387 L185 422" fill="none" stroke="#D9480F" stroke-dasharray="3 2" />
+                <text class="dim-text" x="142" y="438" text-anchor="middle">220V solo al termostato</text>
+
+                <text class="callout-kicker" x="455" y="55">CASO B · TERMOSTATO A BATERÍAS / CRONOTERMOSTATO</text>
+                <rect x="485" y="75" width="165" height="205" fill="none" stroke="#1A1A1A" stroke-width="1.2" />
+                <text class="dim-text" x="567" y="98" text-anchor="middle">CALDERA CALDAIA</text>
+                <!-- Plug Polarity Detail (pág. 14) -->
+                <circle cx="715" cy="145" r="38" fill="#F4F1EA" stroke="#1A1A1A" stroke-width="1.2" />
+                <line x1="700" y1="125" x2="706" y2="142" stroke="#D9480F" stroke-width="3" />
+                <line x1="730" y1="125" x2="724" y2="142" stroke="#1F5BFF" stroke-width="3" />
+                <line x1="715" y1="154" x2="715" y2="170" stroke="#1A1A1A" stroke-width="3" />
+                <text class="dim-text" x="692" y="120" text-anchor="end">F</text>
+                <text class="dim-text" x="738" y="120">N (0V)</text>
+                <text class="dim-text" x="715" y="198" text-anchor="middle">POLARIDAD F-N-TIERRA</text>
+
+                <rect x="455" y="325" width="125" height="62" fill="#F4F1EA" stroke="#1F5BFF" stroke-width="1.3" />
+                <text class="dim-text" x="517" y="344" text-anchor="middle">SIN ALIMENTACIÓN</text>
+                <circle cx="497" cy="367" r="3" fill="#1A1A1A" />
+                <circle cx="527" cy="367" r="3" fill="#1A1A1A" />
+                <line x1="497" y1="367" x2="523" y2="355" stroke="#1F5BFF" stroke-width="1.6" />
+                <path d="M497 367 L497 280 L530 280" fill="none" stroke="#1F5BFF" stroke-width="1.4" />
+                <path d="M527 367 L527 295 L545 295 L545 280" fill="none" stroke="#1F5BFF" stroke-width="1.4" />
+
+                <rect x="70" y="452" width="700" height="48" fill="none" stroke="#D9480F" stroke-width="1.4" />
+                <text class="callout-kicker" x="420" y="470" text-anchor="middle" style="fill:#D9480F;">PROHIBIDO ALIMENTAR CON 220V EL CABLE DE TERMOSTATO A LA CALDERA</text>
+                <text class="dim-text" x="420" y="488" text-anchor="middle">Térmica bipolar 3A · Disyuntor diferencial · Tomacorriente ≥ 15 cm · Mín. 195V · Sin triples · Fijación tipo Y</text>
+              </g>
+
+              <!-- VIEW 5.9: LLENADO DEL CIRCUITO -->
+              <g id="inst-svg-llenado" style="display: none;">
+                <text class="callout-kicker" x="90" y="55">ESQUEMA DE LLENADO Y PRESURIZACIÓN · SECC. 5.9 (PÁG. 15)</text>
+                <rect x="130" y="95" width="240" height="170" fill="none" stroke="#1A1A1A" stroke-width="1.2" />
+                <text class="dim-text" x="250" y="118" text-anchor="middle">VISTA INFERIOR CALDERA</text>
+                <circle cx="250" cy="210" r="14" fill="#EFEBE3" stroke="#1F5BFF" stroke-width="1.8" />
+                <line x1="238" y1="210" x2="262" y2="210" stroke="#1F5BFF" stroke-width="2" />
+                <line x1="250" y1="224" x2="250" y2="300" stroke="#1F5BFF" stroke-width="1.5" />
+                <text class="callout-title" x="250" y="320" text-anchor="middle">Grifo de llenado</text>
+                <text class="callout-kicker" x="250" y="334" text-anchor="middle">AGUA ≤ 35 °C · CERRAR AL TERMINAR</text>
+
+                <rect x="470" y="105" width="160" height="140" fill="url(#hatch)" stroke="#1A1A1A" />
+                <text class="dim-text" x="550" y="265" text-anchor="middle">RADIADOR / COLECTOR</text>
+                <circle cx="635" cy="115" r="7" fill="#EFEBE3" stroke="#1F5BFF" stroke-width="1.4" />
+                <text class="callout-title" x="650" y="119">Purgador</text>
+                <text class="callout-kicker" x="650" y="133">CERRAR CUANDO SALGA AGUA</text>
+
+                <rect x="130" y="370" width="600" height="82" fill="none" stroke="#1A1A1A" />
+                <text class="callout-kicker" x="150" y="392">PRESIÓN EN MANÓMETRO / DISPLAY (ÍTEM "4") · CIRCUITO PRESURIZADO</text>
+                <rect x="150" y="405" width="120" height="18" fill="none" stroke="#D9480F" />
+                <text class="dim-text" x="210" y="418" text-anchor="middle">&lt; 0,08 MPa (E08)</text>
+                <rect x="270" y="405" width="240" height="18" fill="rgba(31,91,255,0.14)" stroke="#1F5BFF" stroke-width="1.5" />
+                <text class="dim-text" x="390" y="418" text-anchor="middle">LLENADO: 0,08–0,2 MPa (TRABAJO 0,08–0,15)</text>
+                <rect x="510" y="405" width="200" height="18" fill="none" stroke="#D9480F" />
+                <text class="dim-text" x="610" y="418" text-anchor="middle">MÁX CALIENTE 0,25 MPa / ALIVIO 0,3</text>
+                <text class="dim-text" x="430" y="442" text-anchor="middle">NOTA: El circuito debe funcionar presurizado (válvula cerrada) y sin reposición permanente.</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="canvas-foot">
+            <span id="inst-foot-note"><strong>INSTALADOR MATRICULADO</strong> · Cumplir disposiciones de ENARGAS y normativa local vigente.</span>
+            <span class="mono">SECCIÓN 5 · PÁGS. 11–15</span>
+          </div>
+        </section>
+
+        <aside class="panel-right" aria-label="Ficha de instalación" aria-live="polite">
+          <div class="panel-header">
+            <span>FICHA DE INSTALACIÓN</span>
+            <span class="mono" id="inst-tag">SECC. 5.2 – 5.4</span>
+          </div>
+          <div class="workshop-body">
+            <div>
+              <div class="ref-row">
+                <span class="ref-badge"><span class="dot dot-blue"></span><span id="inst-ref">OBRA · REPLANTEO Y MURO</span></span>
+              </div>
+              <h2 class="piece-heading" id="inst-title">Fijación y plantilla 400 × 770 mm</h2>
+              <div class="piece-manual-code" id="inst-manual-ref">Manual Caldaia · Secciones 5.2 a 5.4 (Págs. 11–12)</div>
+            </div>
+            <section class="workshop-section">
+              <div class="section-label"><span>01 · REQUISITOS CLAVE</span></div>
+              <p class="what-text" id="inst-what"></p>
+            </section>
+            <section class="workshop-section">
+              <div class="section-label"><span>02 · PROCEDIMIENTO DEL MANUAL</span></div>
+              <ol class="steps-list" id="inst-steps"></ol>
+            </section>
+            <section class="workshop-section">
+              <div class="section-label"><span>03 · ADVERTENCIAS Y NORMATIVA</span></div>
+              <p class="fault-copy" id="inst-warn"></p>
+              <div class="error-codes" id="inst-badges"></div>
+            </section>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="bottombar" aria-label="Secuencia de puesta en marcha">
+        <div class="bottom-intro">
+          <span class="bottom-kicker">VERIFICACIÓN DE OBRA</span>
+          <h2 class="bottom-heading">4 controles clave</h2>
+        </div>
+        <button type="button" class="moment-btn inst-step-btn" data-inst="lugar" aria-pressed="false">
+          <div class="moment-head"><span class="moment-title"><span class="moment-num">01</span>Local y Presión</span></div>
+          <p class="moment-desc">Sin nichos, sin GL en subsuelos, reductora si red &gt; 0,45 MPa y detector de CO en local habitado.</p>
+        </button>
+        <button type="button" class="moment-btn inst-step-btn" data-inst="plantilla" aria-pressed="true">
+          <div class="moment-head"><span class="moment-title"><span class="moment-num">02</span>Fijación 400×770</span></div>
+          <p class="moment-desc">40 cm abajo, 50 cm arriba, tarugos 10 mm a 372 mm y ejes 65/67/67/65 mm.</p>
+        </button>
+        <button type="button" class="moment-btn inst-step-btn" data-inst="hidraulica" aria-pressed="false">
+          <div class="moment-head"><span class="moment-title"><span class="moment-num">03</span>Hidráulica y Gas</span></div>
+          <p class="moment-desc">Limpiar caños, desagote en válv. 3 bar, filtro Y, virola en gas y prueba de estanqueidad.</p>
+        </button>
+        <button type="button" class="moment-btn inst-step-btn" data-inst="electrica" aria-pressed="false">
+          <div class="moment-head"><span class="moment-title"><span class="moment-num">04</span>220V y Llenado</span></div>
+          <p class="moment-desc">Térmica 3A, F-N-T, termostato sin 220V, carga ≤ 35 °C a 0,08–0,2 MPa y grifo cerrado.</p>
+        </button>
+      </footer>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- LÁMINA 03: SALIDA DE HUMOS Y SIMULADOR (Sección 5.10)               -->
+    <!-- =================================================================== -->
+    <div id="view-humos" class="sheet-view" hidden>
+      <main class="workspace">
+        <aside class="panel-left" aria-label="Sistemas de evacuación de humos">
+          <div class="panel-header">
+            <span>EVACUACIÓN</span>
+            <span class="mono">04 SISTEMAS</span>
+          </div>
+          <div class="variant-list" role="group" aria-label="Seleccionar sistema de humos">
+            <button type="button" class="variant-btn flue-btn" data-flue="natural" aria-pressed="false">
+              <div class="variant-head">
+                <span class="variant-name">I. Tiro Natural</span>
+                <span class="variant-dots"><span class="dot dot-orange"></span></span>
+              </div>
+              <div class="variant-models">Xa30 (Ø6") · Xa30 City (Ø5")</div>
+              <div class="variant-foot"><span>4 VIENTOS · 45°</span><span>REJ. 140 CM²</span></div>
+            </button>
+
+            <button type="button" class="variant-btn flue-btn" data-flue="coaxial" aria-pressed="true">
+              <div class="variant-head">
+                <span class="variant-name">II. Coaxial Ø60/100</span>
+                <span class="variant-dots"><span class="dot dot-orange"></span><span class="dot dot-blue"></span></span>
+              </div>
+              <div class="variant-models">Horizontal / Vertical · Modelos f / fP</div>
+              <div class="variant-foot"><span>ALU Ø60 + PVC Ø100</span><span>MÁX 5M / 3M</span></div>
+            </button>
+
+            <button type="button" class="variant-btn flue-btn" data-flue="bitubo" aria-pressed="false">
+              <div class="variant-head">
+                <span class="variant-name">III. Bitubo Ø80/100</span>
+                <span class="variant-dots"><span class="dot dot-orange"></span><span class="dot dot-blue"></span></span>
+              </div>
+              <div class="variant-models">Conductos separados · Solo GN</div>
+              <div class="variant-foot"><span>SEP. MÍN 50 CM</span><span>MÁX 20M / 15M</span></div>
+            </button>
+
+            <button type="button" class="variant-btn flue-btn" data-flue="forzado" aria-pressed="false">
+              <div class="variant-head">
+                <span class="variant-name">IV. Tiro Forzado Ø80</span>
+                <span class="variant-dots"><span class="dot dot-orange"></span></span>
+              </div>
+              <div class="variant-models">Xa30T · X35T · Xa35T City</div>
+              <div class="variant-foot"><span>REJILLA ASP. (21)</span><span>MÁX 20M / 15M</span></div>
+            </button>
+          </div>
+        </aside>
+
+        <section class="panel-center" aria-label="Esquema técnico de salida de humos">
+          <div class="canvas-subbar">
+            <div class="canvas-meta">
+              <span id="flue-fig-code">FIG. 5.10.2 · TIRO BALANCEADO COAXIAL Ø60/100 MM</span>
+            </div>
+            <span class="mono" style="font-size:10px;color:var(--ink-muted);">CADA CODO 90° ADICIONAL RESTA 1,30 M</span>
+          </div>
+
+          <div class="svg-stage">
+            <svg id="flue-svg" class="stage-svg" viewBox="0 0 840 520" role="img" aria-label="Diagrama técnico de salida de humos">
+              <!-- Tiro Natural -->
+              <g id="flue-svg-natural" style="display: none;">
+                <!-- 4 Vientos 45 deg cone -->
+                <polygon points="420,420 220,70 620,70" fill="rgba(31,91,255,0.06)" stroke="#1F5BFF" stroke-dasharray="4 3" />
+                <text class="callout-kicker" x="420" y="96" text-anchor="middle" style="fill:#1F5BFF;">ZONA PERMITIDA A LOS 4 VIENTOS (45°)</text>
+                <!-- Buildings -->
+                <rect x="90" y="130" width="90" height="290" fill="url(#hatch)" stroke="#1A1A1A" />
+                <rect x="660" y="130" width="90" height="290" fill="url(#hatch)" stroke="#1A1A1A" />
+                <!-- House & Boiler -->
+                <rect x="290" y="290" width="240" height="130" fill="none" stroke="#1A1A1A" stroke-width="1.2" />
+                <rect x="330" y="330" width="44" height="75" fill="#F4F1EA" stroke="#1A1A1A" />
+                <!-- Chimney with 4% slope and cap -->
+                <polyline points="352,330 352,295 420,285 420,165" fill="none" stroke="#D9480F" stroke-width="4" />
+                <line x1="400" y1="165" x2="440" y2="165" stroke="#1A1A1A" stroke-width="1.5" />
+                <polygon points="392,155 420,142 448,155" fill="none" stroke="#1A1A1A" stroke-width="1.4" />
+                <text class="dim-text" x="455" y="154">Sombrerete 4 vientos (mín. 1,80 m)</text>
+                <text class="dim-text" x="435" y="275">Pend. 4% · Aislación 25 mm AISI316</text>
+                <!-- Air grille < 30 cm -->
+                <rect x="290" y="395" width="12" height="20" fill="#1F5BFF" />
+                <text class="dim-text" x="282" y="408" text-anchor="end">Rejilla ≥ 140 cm² (&lt; 30 cm piso)</text>
+                <text class="dim-text" x="538" y="310">Salida sup. mín. 50 cm²</text>
+              </g>
+
+              <!-- Coaxial -->
+              <g id="flue-svg-coaxial">
+                <!-- Boiler -->
+                <rect x="130" y="220" width="140" height="220" fill="#F4F1EA" stroke="#1A1A1A" stroke-width="1.3" />
+                <text class="dim-text" x="200" y="335" text-anchor="middle">CALDERA</text>
+                <!-- Restrictor (2) -->
+                <ellipse cx="200" cy="210" rx="18" ry="5" fill="none" stroke="#D9480F" stroke-width="2" />
+                <text class="callout-kicker" x="95" y="213" text-anchor="end" style="fill:#D9480F;">RESTRICTOR (2)</text>
+                <!-- Elbow 90 -->
+                <path d="M200 205 L200 140 Q200 115 225 115 L590 115" fill="none" stroke="#1A1A1A" stroke-width="28" />
+                <path d="M200 205 L200 140 Q200 115 225 115 L590 115" fill="none" stroke="#EFEBE3" stroke-width="24" />
+                <!-- Inner Aluminum Ø60 -->
+                <path d="M200 205 L200 140 Q200 115 225 115 L630 115" fill="none" stroke="#D9480F" stroke-width="10" />
+                <!-- Wall sleeve Ø110 -->
+                <rect x="470" y="70" width="42" height="220" fill="url(#hatch)" stroke="#1A1A1A" />
+                <text class="dim-text" x="491" y="58" text-anchor="middle">MURO (CAMISA Ø110)</text>
+                <!-- Terminal -->
+                <rect x="590" y="96" width="54" height="38" fill="none" stroke="#1A1A1A" stroke-width="1.2" />
+                <text class="dim-text" x="640" y="84">Tubo Alu Ø60 (sin cuplas)</text>
+                <text class="dim-text" x="640" y="150">Tubo PVC Ø100 (sobresale 60/25 mm)</text>
+                <!-- Height > 1.80 m -->
+                <line class="dim-line" x1="720" y1="115" x2="720" y2="440" />
+                <text class="dim-text" x="730" y="280">Mín. 1,80 m</text>
+                <text class="dim-text" x="550" y="200">Mín. 20 mm fuera pared</text>
+              </g>
+
+              <!-- Bitubo -->
+              <g id="flue-svg-bitubo" style="display: none;">
+                <rect x="120" y="230" width="140" height="210" fill="#F4F1EA" stroke="#1A1A1A" stroke-width="1.3" />
+                <text class="dim-text" x="190" y="340" text-anchor="middle">CALDERA GN</text>
+                <!-- Exhaust Ø80 (Orange) -->
+                <polyline points="170,230 170,110 560,110" fill="none" stroke="#D9480F" stroke-width="12" />
+                <text class="callout-kicker" x="350" y="94" style="fill:#D9480F;">EXPULSIÓN HUMOS ALUMINIO Ø80 MM</text>
+                <!-- Intake Ø100 (Blue) -->
+                <polyline points="225,230 225,190 560,190" fill="none" stroke="#1F5BFF" stroke-width="14" />
+                <text class="callout-kicker" x="350" y="216" style="fill:#1F5BFF;">ASPIRACIÓN AIRE PVC Ø100 MM</text>
+                <!-- 50 cm separation -->
+                <line class="dim-line" x1="600" y1="110" x2="600" y2="190" />
+                <text class="dim-text" x="615" y="154">Separación mín. 50 cm (misma pared)</text>
+                <text class="dim-text" x="350" y="275">Aislar tubo humos si distancia &gt; 2 m · Solo Gas Natural</text>
+              </g>
+
+              <!-- Tiro Forzado Ø80 -->
+              <g id="flue-svg-forzado" style="display: none;">
+                <rect x="160" y="220" width="150" height="220" fill="#F4F1EA" stroke="#1A1A1A" stroke-width="1.3" />
+                <text class="dim-text" x="235" y="335" text-anchor="middle">CALDERA SERIE T</text>
+                <!-- Intake Grille (21) -->
+                <circle cx="275" cy="238" r="14" fill="#EFEBE3" stroke="#1F5BFF" stroke-width="1.6" />
+                <line x1="264" y1="238" x2="286" y2="238" stroke="#1F5BFF" />
+                <line x1="275" y1="227" x2="275" y2="249" stroke="#1F5BFF" />
+                <text class="callout-kicker" x="305" y="242" style="fill:#1F5BFF;">REJILLA ASPIRACIÓN AMBIENTE (21)</text>
+                <!-- Exhaust Ø80 -->
+                <polyline points="215,220 215,120 600,120" fill="none" stroke="#D9480F" stroke-width="14" />
+                <text class="dim-text" x="420" y="102" text-anchor="middle">SALIDA HUMOS ALUMINIO Ø80 MM (MÁX 20M / 15M)</text>
+                <rect x="160" y="455" width="420" height="36" fill="none" stroke="#D9480F" />
+                <text class="dim-text" x="370" y="477" text-anchor="middle">OBLIGATORIO: Verificar rejilla (21) y entrada aire local ≥ 140 cm² (&lt; 30 cm piso)</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="canvas-foot">
+            <span id="flue-foot-note"><strong>COAXIAL Ø60/100</strong> · Sin empalmes en el tubo interior de aluminio Ø60 mm.</span>
+            <span class="mono">PÁGS. 16–29 DEL MANUAL</span>
+          </div>
+        </section>
+
+        <aside class="panel-right" aria-label="Especificación de chimenea" aria-live="polite">
+          <div class="panel-header">
+            <span>NORMA DE HUMOS</span>
+            <span class="mono" id="flue-tag">SECC. 5.10.2</span>
+          </div>
+          <div class="workshop-body">
+            <div>
+              <div class="ref-row">
+                <span class="ref-badge"><span class="dot dot-orange"></span><span id="flue-ref">TIRO BALANCEADO COAXIAL</span></span>
+              </div>
+              <h2 class="piece-heading" id="flue-title">Coaxial Ø60/100 mm</h2>
+              <div class="piece-manual-code" id="flue-manual-ref">Modelos X30f, Xa30f, X35f, Xa35f y City</div>
+            </div>
+            <section class="workshop-section">
+              <div class="section-label"><span>01 · PRINCIPIO DE EVACUACIÓN</span></div>
+              <p class="what-text" id="flue-what"></p>
+            </section>
+            <section class="workshop-section">
+              <div class="section-label"><span>02 · REGLAS DE MONTAJE</span></div>
+              <ol class="steps-list" id="flue-steps"></ol>
+            </section>
+            <section class="workshop-section">
+              <div class="section-label"><span>03 · RIESGOS CRÍTICOS</span></div>
+              <p class="fault-copy" id="flue-warn"></p>
+            </section>
+          </div>
+        </aside>
+      </main>
+
+      <!-- SIMULADOR DE LONGITUD Y RESTRICTOR -->
+      <footer class="flue-calc-bar" aria-label="Verificador de conducto y restrictor">
+        <div class="bottom-intro">
+          <span class="bottom-kicker">VERIFICADOR DE CONDUCTO</span>
+          <h2 class="bottom-heading">Largo, codos y restrictor</h2>
+        </div>
+
+        <div class="flue-controls">
+          <label class="calc-field">
+            <span>Modelo / Capacidad</span>
+            <select id="calc-model" class="calc-select">
+              <option value="30">X30f / Xa30f / Xa30T (30.500 Kcal/h)</option>
+              <option value="35">X35f / Xa35f / X35T / Xa30f GL</option>
+            </select>
+          </label>
+
+          <label class="calc-field">
+            <span>Largo real: <strong id="calc-len-val">1.5 m</strong></span>
+            <input id="calc-len" class="calc-range" type="range" min="0.5" max="20" step="0.5" value="1.5" />
+          </label>
+
+          <label class="calc-field">
+            <span>Codos 90° adicionales</span>
+            <select id="calc-elbows" class="calc-select">
+              <option value="0">0 codos extra</option>
+              <option value="1">1 codo (-1,30 m)</option>
+              <option value="2">2 codos (-2,60 m)</option>
+              <option value="3">3 codos (-3,90 m)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="flue-result" aria-live="polite">
+          <div id="calc-verdict" class="flue-verdict verdict-ok"></div>
+          <div id="calc-restrictor" class="fault-copy"></div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- LÁMINA 04: FICHA TÉCNICA, TABLERO, MANTENIMIENTO Y CÓDIGOS E01-E10  -->
+    <!-- =================================================================== -->
+    <div id="view-ficha" class="sheet-view" hidden>
+      <main class="workspace">
+        <aside class="panel-left" aria-label="Documentación técnica del equipo">
+          <div class="panel-header">
+            <span>DATOS Y SERVICIO</span>
+            <span class="mono">04 VISTAS</span>
+          </div>
+          <div class="variant-list" role="group" aria-label="Seleccionar vista técnica">
+            <button type="button" class="variant-btn ref-tab-btn" data-reftab="tablero" aria-pressed="true">
+              <div class="variant-head"><span class="variant-name">I. Tablero Digital</span><span class="dot dot-blue"></span></div>
+              <div class="variant-models">Botones A–F · Display 1–9</div>
+              <div class="variant-foot"><span>SECC. 2.2 – 2.8</span><span>INTERACTIVO</span></div>
+            </button>
+            <button type="button" class="variant-btn ref-tab-btn" data-reftab="tabla" aria-pressed="false">
+              <div class="variant-head"><span class="variant-name">II. Ficha Técnica</span><span class="dot dot-orange"></span></div>
+              <div class="variant-models">GN / GL · Xa30 · X30f · X35f · City</div>
+              <div class="variant-foot"><span>SECC. 4.1</span><span>VALORES REALES</span></div>
+            </button>
+            <button type="button" class="variant-btn ref-tab-btn" data-reftab="mantenimiento" aria-pressed="false">
+              <div class="variant-head"><span class="variant-name">III. Mantenimiento</span><span class="dot dot-orange"></span></div>
+              <div class="variant-models">Válvulas Sit / Siemens · P. Gas</div>
+              <div class="variant-foot"><span>SECC. 6.1 – 6.2.1</span><span>ANUAL</span></div>
+            </button>
+            <button type="button" class="variant-btn ref-tab-btn" data-reftab="anomalias" aria-pressed="false">
+              <div class="variant-head"><span class="variant-name">IV. Códigos E01–E10</span><span class="dot dot-orange"></span></div>
+              <div class="variant-models">Diagnóstico y soluciones</div>
+              <div class="variant-foot"><span>SECC. 7</span><span>PÁG. 31</span></div>
+            </button>
+          </div>
+        </aside>
+
+        <section class="panel-center" aria-label="Detalle técnico del manual">
+          <div class="canvas-subbar">
+            <div class="canvas-meta">
+              <span id="ref-fig-code">SECC. 2.2 · TABLERO DE CONTROL DIGITAL (HAZ CLIC EN CADA ELEMENTO)</span>
+            </div>
+          </div>
+
+          <!-- SUB-VIEW 1: TABLERO INTERACTIVO -->
+          <div id="ref-view-tablero" class="svg-stage">
+            <svg class="stage-svg" viewBox="0 0 800 420" role="img" aria-label="Tablero de control digital Caldaia">
+              <rect x="60" y="60" width="680" height="290" rx="8" fill="#F4F1EA" stroke="#1A1A1A" stroke-width="1.4" />
+              <!-- A: Interruptor principal -->
+              <g class="board-btn-area is-active" data-board="A" tabindex="0" role="button" aria-label="Elemento A Interruptor principal">
+                <circle cx="150" cy="205" r="56" fill="#EFEBE3" stroke="#1A1A1A" stroke-width="1.3" />
+                <text class="dim-text" x="150" y="164" text-anchor="middle">0</text>
+                <text class="dim-text" x="190" y="208">I</text>
+                <rect x="142" y="175" width="16" height="60" rx="4" fill="none" stroke="#1A1A1A" stroke-width="1.3" />
+                <text class="callout-kicker" x="150" y="285" text-anchor="middle">[A] INTERRUPTOR</text>
+              </g>
+
+              <!-- Center Digital Panel -->
+              <rect x="240" y="95" width="320" height="220" fill="#EFEBE3" stroke="#1A1A1A" stroke-width="1.2" />
+              <text class="callout-kicker" x="260" y="118">DIGITAL · CALDAIA</text>
+
+              <!-- B, D, F Left buttons -->
+              <g class="board-btn-area" data-board="B" tabindex="0" role="button" aria-label="Botón B Encendido Verano Invierno">
+                <rect x="262" y="135" width="44" height="36" fill="#F4F1EA" stroke="#1A1A1A" />
+                <text class="dim-text" x="284" y="157" text-anchor="middle">ON / ☀❄</text>
+                <text class="callout-kicker" x="284" y="182" text-anchor="middle">[B]</text>
+              </g>
+              <g class="board-btn-area" data-board="F" tabindex="0" role="button" aria-label="Botón F Reset de bloqueo">
+                <rect x="262" y="195" width="44" height="36" fill="#F4F1EA" stroke="#D9480F" />
+                <text class="dim-text" x="284" y="217" text-anchor="middle">RESET</text>
+                <text class="callout-kicker" x="284" y="242" text-anchor="middle">[F]</text>
+              </g>
+              <g class="board-btn-area" data-board="D" tabindex="0" role="button" aria-label="Botón D Info Service">
+                <rect x="262" y="255" width="44" height="34" fill="#F4F1EA" stroke="#1F5BFF" />
+                <text class="dim-text" x="284" y="276" text-anchor="middle">INFO</text>
+                <text class="callout-kicker" x="284" y="300" text-anchor="middle">[D]</text>
+              </g>
+
+              <!-- Display LCD -->
+              <g class="board-btn-area" data-board="DISPLAY" tabindex="0" role="button" aria-label="Display indicadores 1 al 9">
+                <rect x="325" y="130" width="150" height="160" fill="#E3DED2" stroke="#1A1A1A" stroke-width="1.2" />
+                <text x="382" y="170" font-family="IBM Plex Mono, monospace" font-size="22" fill="#1A1A1A">65°</text>
+                <text x="382" y="205" font-family="IBM Plex Mono, monospace" font-size="18" fill="#D9480F">42°</text>
+                <text x="382" y="238" font-family="IBM Plex Mono, monospace" font-size="14" fill="#1F5BFF">1.2 bar</text>
+                <text class="dim-text" x="400" y="272" text-anchor="middle">ÍTEMS 1–9</text>
+              </g>
+
+              <!-- C & E Right buttons -->
+              <g class="board-btn-area" data-board="C" tabindex="0" role="button" aria-label="Botones C Regulación calefacción">
+                <rect x="494" y="140" width="48" height="44" fill="#F4F1EA" stroke="#1A1A1A" />
+                <text class="dim-text" x="518" y="166" text-anchor="middle">- / +</text>
+                <text class="callout-kicker" x="518" y="198" text-anchor="middle">[C] CALEF.</text>
+              </g>
+              <g class="board-btn-area" data-board="E" tabindex="0" role="button" aria-label="Botones E Regulación agua sanitaria">
+                <rect x="494" y="220" width="48" height="44" fill="#F4F1EA" stroke="#1A1A1A" />
+                <text class="dim-text" x="518" y="246" text-anchor="middle">- / +</text>
+                <text class="callout-kicker" x="518" y="278" text-anchor="middle">[E] ACS</text>
+              </g>
+
+              <!-- Caldaia Brand Badge -->
+              <rect x="590" y="170" width="120" height="60" fill="none" stroke="#1A1A1A" />
+              <text x="650" y="206" text-anchor="middle" font-family="IBM Plex Sans, sans-serif" font-size="20" font-weight="600" fill="#1A1A1A">Caldaia</text>
+            </svg>
+          </div>
+
+          <!-- SUB-VIEW 2: FICHA TÉCNICA COMPARATIVA -->
+          <div id="ref-view-tabla" class="tech-table-wrap" style="display: none;">
+            <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px;">
+              <label class="calc-field">
+                <span>Línea del manual</span>
+                <select id="spec-line-select" class="calc-select">
+                  <option value="standard">Serie X Estándar (Pág. 9 · Xa30 / X30f / Xa30f / X35f / Xa35f)</option>
+                  <option value="city">Línea City (Pág. 10 · 19.800 Kcal/h · Gas Natural)</option>
+                </select>
+              </label>
+            </div>
+            <table class="tech-table" id="spec-table"></table>
+          </div>
+
+          <!-- SUB-VIEW 3: MANTENIMIENTO Y VÁLVULAS SIT / SIEMENS -->
+          <div id="ref-view-mantenimiento" class="svg-stage" style="display: none;">
+            <svg class="stage-svg" viewBox="0 0 800 440" role="img" aria-label="Control de presión de alimentación de gas en válvulas Sit y Siemens">
+              <text class="callout-kicker" x="400" y="34" text-anchor="middle">CONTROL DE PRESIÓN DE ALIMENTACIÓN DE GAS · SECC. 6.2.1 (PÁG. 30)</text>
+              <!-- Sit Valve -->
+              <g transform="translate(110, 75)">
+                <text class="callout-title" x="105" y="15" text-anchor="middle">Válvula de gas Sit</text>
+                <rect x="35" y="35" width="140" height="220" fill="#F4F1EA" stroke="#1A1A1A" stroke-width="1.2" />
+                <rect x="65" y="55" width="80" height="65" fill="none" stroke="#1A1A1A" />
+                <circle cx="105" cy="165" r="24" fill="none" stroke="#1A1A1A" />
+                <circle cx="52" cy="230" r="8" fill="#EFEBE3" stroke="#D9480F" stroke-width="2" />
+                <line x1="47" y1="225" x2="57" y2="235" stroke="#D9480F" stroke-width="1.5" />
+                <line x1="52" y1="230" x2="10" y2="230" stroke="#D9480F" stroke-dasharray="3 2" />
+                <text class="callout-kicker" x="2" y="226" text-anchor="end" style="fill:#D9480F;">TOMA "1"</text>
+                <text class="dim-text" x="105" y="285" text-anchor="middle">ENTRADA GAS (2 vueltas antihorario)</text>
+              </g>
+              <!-- Siemens Valve -->
+              <g transform="translate(460, 75)">
+                <text class="callout-title" x="105" y="15" text-anchor="middle">Válvula de gas Siemens</text>
+                <rect x="35" y="35" width="140" height="220" fill="#F4F1EA" stroke="#1A1A1A" stroke-width="1.2" />
+                <circle cx="105" cy="95" r="30" fill="none" stroke="#1A1A1A" />
+                <rect x="60" y="145" width="90" height="70" fill="none" stroke="#1A1A1A" />
+                <circle cx="158" cy="230" r="8" fill="#EFEBE3" stroke="#D9480F" stroke-width="2" />
+                <line x1="153" y1="225" x2="163" y2="235" stroke="#D9480F" stroke-width="1.5" />
+                <line x1="158" y1="230" x2="195" y2="230" stroke="#D9480F" stroke-dasharray="3 2" />
+                <text class="callout-kicker" x="200" y="226" style="fill:#D9480F;">TOMA "1"</text>
+                <text class="dim-text" x="105" y="285" text-anchor="middle">ENTRADA GAS (GN: 180 · GL: 280 mm.c.a.)</text>
+              </g>
+              <rect x="110" y="380" width="580" height="44" fill="none" stroke="#1F5BFF" />
+              <text class="dim-text" x="400" y="406" text-anchor="middle">Medir con quemador al MÁXIMO (abrir al máximo una canilla de agua sanitaria). Recambios siempre originales.</text>
+            </svg>
+          </div>
+
+          <!-- SUB-VIEW 4: ANOMALÍAS E01-E10 -->
+          <div id="ref-view-anomalias" style="display: none;">
+            <div class="code-btn-grid" id="error-selector-grid"></div>
+            <div style="padding: 12px 20px;">
+              <p class="fault-copy">Selecciona un código del display (`E01` a `E10`) o estado sin código para ver problema, causa y solución oficial de la pág. 31.</p>
+            </div>
+          </div>
+        </section>
+
+        <aside class="panel-right" aria-label="Detalle técnico seleccionado" aria-live="polite">
+          <div class="panel-header">
+            <span>REFERENCIA MANUAL</span>
+            <span class="mono" id="ref-right-tag">SECC. 2.2</span>
+          </div>
+          <div class="workshop-body">
+            <div>
+              <div class="ref-row">
+                <span class="ref-badge"><span class="dot dot-blue"></span><span id="ref-right-kicker">TABLERO DE CONTROL</span></span>
+              </div>
+              <h2 class="piece-heading" id="ref-right-title">Interruptor principal [A]</h2>
+              <div class="piece-manual-code" id="ref-right-sub">Posición 0 (Apagado total) / I (Encendido)</div>
+            </div>
+            <section class="workshop-section">
+              <div class="section-label"><span>DESCRIPCIÓN / CAUSA</span></div>
+              <p class="what-text" id="ref-right-body"></p>
+            </section>
+            <section class="workshop-section">
+              <div class="section-label"><span>ACCIÓN / SOLUCIÓN</span></div>
+              <p class="fault-copy" id="ref-right-action"></p>
+            </section>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="bottombar" aria-label="Resumen rápido de valores">
+        <div class="bottom-intro">
+          <span class="bottom-kicker">VALORES DE REFERENCIA</span>
+          <h2 class="bottom-heading">Cifras del manual</h2>
+        </div>
+        <div class="moment-btn" style="cursor:default;">
+          <div class="moment-head"><span class="moment-title">Gas Natural / GL</span></div>
+          <p class="moment-desc">Alimentación: 180 mm.c.a. (GN) / 280 mm.c.a. (GL). Rendimiento nominal &gt; 92 %.</p>
+        </div>
+        <div class="moment-btn" style="cursor:default;">
+          <div class="moment-head"><span class="moment-title">Temperaturas</span></div>
+          <p class="moment-desc">Radiadores 40–85 °C (TN 60–85 °C) · Piso radiante 30–50 °C · ACS 30–60 °C (rec. 41–43 °C).</p>
+        </div>
+        <div class="moment-btn" style="cursor:default;">
+          <div class="moment-head"><span class="moment-title">Presión circuito</span></div>
+          <p class="moment-desc">Trabajo: 0,08–0,15 MPa · Vaso expansión: 7 Lts (1 bar N₂) · Alivio máx: 0,3 MPa (3 bar).</p>
+        </div>
+        <div class="moment-btn" style="cursor:default;">
+          <div class="moment-head"><span class="moment-title">Garantía Caldaia</span></div>
+          <p class="moment-desc">12 meses estándar (extensible a 24 meses registrando puesta en marcha en caldaia.com.ar).</p>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ---------------- GLOBAL SHEET NAVIGATION ---------------- */
+      const SHEET_META = {
+        funcionamiento: {
+          kicker: 'LÁMINA TÉCNICA N.º 01 · CALDAIA SERIES X',
+          title: 'Cómo funciona una caldera mural digital por dentro',
+          ref: 'Manual Caldaia 25-001-11 · Secciones 1 y 3 (Págs. 2–8)'
+        },
+        instalacion: {
+          kicker: 'LÁMINA TÉCNICA N.º 02 · INSTALACIÓN Y CONEXIONES',
+          title: 'Plantilla de montaje, tuberías, eléctrica y llenado',
+          ref: 'Manual Caldaia 25-001-11 · Secciones 5.1 a 5.9 y 2.1–2.8 (Págs. 3–4, 11–15)'
+        },
+        humos: {
+          kicker: 'LÁMINA TÉCNICA N.º 03 · EVACUACIÓN DE COMBUSTIÓN',
+          title: 'Salida de humos, ventilación y cálculo de conductos',
+          ref: 'Manual Caldaia 25-001-11 · Sección 5.10 (Págs. 15–29)'
+        },
+        ficha: {
+          kicker: 'LÁMINA TÉCNICA N.º 04 · DATOS, MANTENIMIENTO Y FALLOS',
+          title: 'Tablero digital, ficha técnica GN/GL y códigos E01–E10',
+          ref: 'Manual Caldaia 25-001-11 · Secciones 2.2, 4.1, 6 y 7 (Págs. 3, 9–10, 30–32)'
+        }
+      };
+
+      const sheetTabs = document.querySelectorAll('.sheet-tab');
+      const sheetViews = {
+        funcionamiento: document.getElementById('view-funcionamiento'),
+        instalacion: document.getElementById('view-instalacion'),
+        humos: document.getElementById('view-humos'),
+        ficha: document.getElementById('view-ficha')
+      };
+
+      const globalKicker = document.getElementById('global-kicker');
+      const globalTitle = document.getElementById('global-title');
+      const sheetPdfRef = document.getElementById('sheet-pdf-ref');
+      const btnXray = document.getElementById('btn-xray');
+      const btnTour = document.getElementById('btn-tour');
+
+      let activeSheet = 'funcionamiento';
+
+      function switchSheet(sheetId) {
+        if (!sheetViews[sheetId]) return;
+        activeSheet = sheetId;
+        Object.keys(sheetViews).forEach((k) => {
+          sheetViews[k].hidden = k !== sheetId;
+        });
+        sheetTabs.forEach((tab) => {
+          tab.setAttribute('aria-selected', String(tab.dataset.sheet === sheetId));
+        });
+        const meta = SHEET_META[sheetId];
+        globalKicker.textContent = meta.kicker;
+        globalTitle.textContent = meta.title;
+        sheetPdfRef.textContent = meta.ref;
+
+        const isFunc = sheetId === 'funcionamiento';
+        btnXray.disabled = !isFunc;
+        btnTour.disabled = !isFunc;
+        if (!isFunc && state.xrayActive) toggleXray(false);
+        if (!isFunc && state.tourActive) exitExplode();
+      }
+
+      sheetTabs.forEach((tab) => {
+        tab.addEventListener('click', () => switchSheet(tab.dataset.sheet));
+      });
+
+      /* ---------------- LÁMINA 01: FUNCIONAMIENTO ---------------- */
+      const VARIANTS = {
+        'natural-doble': {
+          label: 'TIRO NATURAL · ACS',
+          fig: 'FIG. 1 · CORTE TÉCNICO (TIRO NATURAL · DOBLE SERVICIO)',
+          parts: ['quemador', 'intercambiador', 'humos', 'bomba', 'expansion', 'gas-control', 'acs'],
+          humosMode: 'natural',
+          acsAllowed: true
+        },
+        'forzado-doble': {
+          label: 'TIRO FORZADO · ACS',
+          fig: 'FIG. 2 · CORTE TÉCNICO (TIRO FORZADO · DOBLE SERVICIO)',
+          parts: ['quemador', 'intercambiador', 'humos', 'bomba', 'expansion', 'gas-control', 'acs'],
+          humosMode: 'forzado',
+          acsAllowed: true
+        },
+        'forzado-calef': {
+          label: 'SÓLO CALEFACCIÓN',
+          fig: 'FIG. 3 · CORTE TÉCNICO (TIRO FORZADO · SÓLO CALEFACCIÓN)',
+          parts: ['quemador', 'intercambiador', 'humos', 'bomba', 'expansion', 'gas-control'],
+          humosMode: 'forzado',
+          acsAllowed: false
+        }
+      };
+
+      const PARTS_DATA = {
+        quemador: {
+          ref: 'REF. 01 · BLOQUE TÉRMICO',
+          title: 'Quemador y monoelectrodo',
+          manualRef: 'Manual Caldaia · Pos. 15 y 16 · Acero inoxidable multigas',
+          camera: 'translate(-10px, -10px) scale(1.28)',
+          what: 'Mezcla el gas con aire para generar la llama dentro de la cámara de combustión y, mediante el monoelectrodo, enciende y confirma que hay fuego.',
+          steps: [
+            'La válvula de gas entrega combustible a la rampa de inyectores (10–130 mm.c.a. en gas natural).',
+            'El monoelectrodo genera la chispa de encendido hasta en 3 intentos automáticos.',
+            'Una vez encendida la llama, el mismo electrodo detecta la ionización y avisa a la placa.'
+          ],
+          diagrams: [
+            { cap: '01. GAS', svg: '<line x1="15" y1="36" x2="75" y2="36" stroke="#D9480F" stroke-width="2"/><rect x="25" y="24" width="40" height="8" fill="none" stroke="#1A1A1A"/>' },
+            { cap: '02. CHISPA', svg: '<line x1="20" y1="34" x2="70" y2="34" stroke="#1A1A1A" stroke-width="1.2"/><path d="M55 16 L45 26 L52 26 L42 33" fill="none" stroke="#1F5BFF" stroke-width="1.4"/>' },
+            { cap: '03. LLAMA', svg: '<line x1="20" y1="38" x2="70" y2="38" stroke="#1A1A1A" stroke-width="1.2"/><path d="M32 38 Q36 18 40 38 M44 38 Q48 16 52 38 M56 38 Q60 18 64 38" fill="#D9480F"/>' }
+          ],
+          faultCause: 'Falta o baja presión de gas en la entrada (180 mm.c.a. en GN), suciedad en inyectores o electrodo oxidado que no detecta llama.',
+          faultNotice: 'La caldera repite el ciclo 3 veces, se bloquea por falta de llama y requiere mantener pulsado Reset (F).',
+          codes: ['E01 · Falta de llama']
+        },
+        intercambiador: {
+          ref: 'REF. 02 · INTERCAMBIO TÉRMICO',
+          title: 'Intercambiador primario',
+          manualRef: 'Manual Caldaia · Pos. 17, 3 y 8 · Cobre de alto rendimiento (> 92 %)',
+          camera: 'translate(0px, 75px) scale(1.3)',
+          what: 'Serpentín aletado de cobre que transfiere el calor de los gases de combustión al agua del circuito primario sin mezclarlos.',
+          steps: [
+            'Los gases calientes de la llama ascienden atravesando las aletas de cobre.',
+            'El agua que circula por el interior absorbe el calor y sube su temperatura (hasta 85 °C).',
+            'La sonda NTC mide la temperatura de salida y el termostato límite corta a 100 °C.'
+          ],
+          diagrams: [
+            { cap: '01. CALOR', svg: '<path d="M25 40 Q30 28 35 40 M42 40 Q47 28 52 40 M59 40 Q64 28 69 40" fill="#D9480F"/><rect x="20" y="14" width="50" height="12" fill="none" stroke="#1A1A1A"/>' },
+            { cap: '02. COBRE', svg: '<rect x="20" y="18" width="50" height="18" fill="none" stroke="#1A1A1A"/><line x1="30" y1="18" x2="30" y2="36" stroke="#1A1A1A"/><line x1="45" y1="18" x2="45" y2="36" stroke="#1A1A1A"/><line x1="60" y1="18" x2="60" y2="36" stroke="#1A1A1A"/>' },
+            { cap: '03. SONDA', svg: '<line x1="15" y1="26" x2="75" y2="26" stroke="#D9480F" stroke-width="2"/><rect x="40" y="14" width="10" height="12" fill="#EFEBE3" stroke="#1F5BFF"/>' }
+          ],
+          faultCause: 'Incrustaciones calcáreas por agua dura, obstrucción externa de aletas por hollín o fallo en la sonda de calefacción.',
+          faultNotice: 'Sobretemperatura en circuito primario (> 90 °C), disparo del termostato de seguridad (> 100 °C) o error de sensor.',
+          codes: ['E03 · Sonda calef.', 'E06 · > 90 °C', 'E09 · Seguridad > 100 °C']
+        },
+        humos: {
+          ref: 'REF. 03 · EVACUACIÓN Y SEGURIDAD',
+          title: 'Evacuación y control de humos',
+          manualRef: 'Manual Caldaia · Pos. 1, 5 y 6 · Tiro forzado / natural',
+          camera: 'translate(0px, 145px) scale(1.32)',
+          what: 'Expulsa los gases quemados al exterior y corta la entrada de gas de inmediato si detecta obstrucción o revoco de monóxido.',
+          steps: [
+            'En tiro forzado, el electroventilador aspira los humos de la cámara cerrada.',
+            'El presostato verifica la diferencia de presión (o el termostato de humos vigila el tiro natural).',
+            'Si la salida está libre, habilita la válvula de gas; si hay obstrucción, bloquea el equipo.'
+          ],
+          diagrams: [
+            { cap: '01. ASPIRA', svg: '<circle cx="45" cy="26" r="14" fill="none" stroke="#1A1A1A"/><path d="M35 26 L55 26 M45 16 L45 36" stroke="#1A1A1A"/>' },
+            { cap: '02. VIGILA', svg: '<circle cx="35" cy="26" r="9" fill="none" stroke="#1F5BFF"/><line x1="44" y1="26" x2="72" y2="26" stroke="#1F5BFF" stroke-dasharray="3 2"/>' },
+            { cap: '03. EXPULSA', svg: '<rect x="34" y="12" width="22" height="32" fill="none" stroke="#1A1A1A"/><path d="M45 38 L45 16 L40 21 M45 16 L50 21" fill="none" stroke="#D9480F" stroke-width="1.5"/>' }
+          ],
+          faultCause: 'Conducto obstruido, falta de restrictor en tramos cortos (< 2 m), condensación en chimenea o rejilla de aire tapada (< 140 cm²).',
+          faultNotice: 'Intervención inmediata del presostato o termostato de humos y detención total de la combustión.',
+          codes: ['E02 · Fallo de tiraje']
+        },
+        bomba: {
+          ref: 'REF. 04 · HIDRÁULICA PRIMARIA',
+          title: 'Bomba circuladora y by-pass',
+          manualRef: 'Manual Caldaia · Pos. 13 y 19 · 3 velocidades + purgador automático',
+          camera: 'translate(-95px, -45px) scale(1.32)',
+          what: 'Impulsa el agua por el circuito de calefacción o hacia el intercambiador de placas y protege la caldera con un by-pass automático.',
+          steps: [
+            'El motor de 3 velocidades mueve el rotor para hacer circular el agua de retorno hacia el intercambiador.',
+            'El purgador automático libera burbujas de aire acumuladas en el cuerpo hidráulico.',
+            'Si se cierran las llaves de radiadores, el by-pass abre un paso interno y evita recalentamientos.'
+          ],
+          diagrams: [
+            { cap: '01. IMPULSA', svg: '<circle cx="45" cy="26" r="14" fill="none" stroke="#1F5BFF" stroke-width="1.5"/><polygon points="40,19 54,26 40,33" fill="none" stroke="#1A1A1A"/>' },
+            { cap: '02. PURGA', svg: '<rect x="38" y="16" width="14" height="22" fill="none" stroke="#1A1A1A"/><circle cx="45" cy="11" r="2" fill="#1F5BFF"/>' },
+            { cap: '03. BY-PASS', svg: '<path d="M18 32 L72 32 M32 32 L32 16 L58 16 L58 32" fill="none" stroke="#1F5BFF" stroke-width="1.5"/>' }
+          ],
+          faultCause: 'Aire atrapado en la instalación, eje trabado tras paradas largas (aunque posee función antibloqueo) u obstrucción en cañerías.',
+          faultNotice: 'Activación de protección de bomba en el display o subida rápida de temperatura por falta de circulación.',
+          codes: ['E07 · Protección bomba', 'E09 · Sobretemperatura']
+        },
+        expansion: {
+          ref: 'REF. 05 · PRESIÓN Y EXPANSIÓN',
+          title: 'Vaso de expansión y seguridad',
+          manualRef: 'Manual Caldaia · Pos. 2, 7 y 18 · 7 Lts (1 bar N₂) · Máx. 0,3 MPa',
+          camera: 'translate(110px, 15px) scale(1.28)',
+          what: 'Absorbe el aumento de volumen del agua al calentarse, mide la presión del circuito (0,08–0,15 MPa) y alivia excesos a 3 bar.',
+          steps: [
+            'Al calentarse el agua, la presión sube y empuja la membrana interna contra el colchón de nitrógeno (1 bar).',
+            'El transductor de presión informa al display el valor exacto en MPa / bar.',
+            'Si la presión supera los 0,3 MPa (3 bar), la válvula de sobrepresión descarga agua al desagote.'
+          ],
+          diagrams: [
+            { cap: '01. NITRÓGENO', svg: '<rect x="32" y="10" width="26" height="34" rx="8" fill="none" stroke="#1A1A1A"/><line x1="32" y1="27" x2="58" y2="27" stroke="#1F5BFF" stroke-dasharray="2 2"/>' },
+            { cap: '02. MIDE', svg: '<circle cx="45" cy="26" r="13" fill="none" stroke="#1A1A1A"/><line x1="45" y1="26" x2="53" y2="19" stroke="#1F5BFF" stroke-width="1.5"/>' },
+            { cap: '03. ALIVIA', svg: '<polygon points="35,18 55,18 45,34" fill="none" stroke="#D9480F" stroke-width="1.4"/><line x1="45" y1="34" x2="45" y2="44" stroke="#1F5BFF"/>' }
+          ],
+          faultCause: 'Falta de carga de agua en la instalación (< 0,08 MPa), pérdida de presión de nitrógeno en el vaso o grifo de llenado abierto.',
+          faultNotice: 'El display muestra presión fuera de rango y bloquea la caldera hasta corregir con el grifo de llenado o purga.',
+          codes: ['E08 · Presión < 0,08 o > 0,25 MPa']
+        },
+        'gas-control': {
+          ref: 'REF. 06 · CONTROL Y MODULACIÓN',
+          title: 'Válvula de gas y tablero digital',
+          manualRef: 'Manual Caldaia · Pos. 10 y 11 · 220/230V (mín. 195V) · Modulación continua',
+          camera: 'translate(0px, -135px) scale(1.3)',
+          what: 'La computadora central lee las sondas y regula en forma continua el modulador de la válvula de gas para entregar solo la potencia necesaria.',
+          steps: [
+            'El tablero recibe la demanda del usuario (Verano/Invierno, termostato ambiente o sonda piso radiante).',
+            'Calcula la diferencia térmica y modula la corriente hacia la válvula de gas (Sit o Siemens).',
+            'Supervisa todas las seguridades y muestra temperatura, presión o códigos E01–E10 en pantalla.'
+          ],
+          diagrams: [
+            { cap: '01. LEE', svg: '<rect x="20" y="14" width="50" height="24" fill="none" stroke="#1A1A1A"/><text x="45" y="29" text-anchor="middle" font-size="9" font-family="monospace">88°C</text>' },
+            { cap: '02. MODULA', svg: '<path d="M18 34 L34 34 L42 18 L52 34 L72 34" fill="none" stroke="#1F5BFF" stroke-width="1.4"/>' },
+            { cap: '03. DOSIFICA', svg: '<rect x="28" y="16" width="34" height="20" fill="none" stroke="#D9480F"/><circle cx="45" cy="26" r="5" fill="none" stroke="#1A1A1A"/>' }
+          ],
+          faultCause: 'Cable del modulador desconectado, falta de puesta a tierra / polaridad invertida (F-N) o tensión de red inferior a 195 V.',
+          faultNotice: 'Display apagado por fusible quemado, fallo de modulación o error de programación tras corte eléctrico.',
+          codes: ['E05 · Modulador gas', 'E10 · Error programación']
+        },
+        acs: {
+          ref: 'REF. 07 · DOBLE SERVICIO',
+          title: 'Circuito de agua sanitaria (ACS)',
+          manualRef: 'Manual Caldaia · Pos. 6, 9, 12 y 14 · Placas inox (30–60 °C)',
+          camera: 'translate(10px, -85px) scale(1.32)',
+          what: 'Produce agua caliente sanitaria al instante separando el agua de consumo del agua de calefacción mediante placas de acero inoxidable.',
+          steps: [
+            'Al abrir una canilla, el flujostato detecta el paso de agua fría (mín. 0,05 MPa).',
+            'La válvula desviadora eléctrica redirige el agua primaria caliente hacia el intercambiador a placas.',
+            'La sonda ACS regula la llama para mantener la temperatura elegida (recomendado 41–43 °C).'
+          ],
+          diagrams: [
+            { cap: '01. DETECTA', svg: '<line x1="15" y1="26" x2="75" y2="26" stroke="#1F5BFF" stroke-width="1.8"/><rect x="38" y="16" width="14" height="20" fill="#EFEBE3" stroke="#1A1A1A"/>' },
+            { cap: '02. DESVÍA', svg: '<path d="M20 34 L45 34 L68 18" fill="none" stroke="#D9480F" stroke-width="1.6"/><circle cx="45" cy="34" r="4" fill="#1A1A1A"/>' },
+            { cap: '03. PLACAS', svg: '<rect x="22" y="14" width="46" height="24" fill="none" stroke="#1A1A1A"/><line x1="22" y1="22" x2="68" y2="22" stroke="#D9480F"/><line x1="22" y1="30" x2="68" y2="30" stroke="#1F5BFF"/>' }
+          ],
+          faultCause: 'Filtro del flujostato tapado por sedimentos, sarro en placas por dureza del agua o avería en la sonda sanitaria.',
+          faultNotice: 'No enciende el quemador al abrir el grifo (sin código si es filtro sucio), temperatura oscilante o código de sonda.',
+          codes: ['E04 · Sonda ACS', 'Filtro flujostato sucio']
+        }
+      };
+
+      const MOMENTS = {
+        encendido: {
+          display: 'ON · IGN',
+          status: '<strong>01 ENCENDIDO</strong> · Presostato/termostato verifican el tiro; el monoelectrodo da chispa (hasta 3 intentos) y la válvula modula el gas.',
+          flows: ['flow-gas', 'flow-electric'],
+          flames: true
+        },
+        calefaccion: {
+          display: '65°C',
+          status: '<strong>02 CALEFACCIÓN</strong> · La bomba de 3 velocidades impulsa agua caliente (40–85 °C radiadores / 30–50 °C piso) y retorna al primario.',
+          flows: ['flow-gas', 'flow-primary-hot', 'flow-return'],
+          flames: true
+        },
+        acs: {
+          display: '42°C',
+          status: '<strong>03 AGUA CALIENTE (ACS)</strong> · Flujostato activo; la válvula desviadora deriva calor al intercambiador a placas (30–60 °C, rec. 41–43 °C).',
+          flows: ['flow-gas', 'flow-diverter-acs', 'flow-acs-out', 'flow-afs-in'],
+          flames: true
+        },
+        seguridad: {
+          display: 'E09 / 7°C',
+          status: '<strong>04 BLOQUEO / SEGURIDAD</strong> · Corte de gas por anomalía (E01–E10) o > 100 °C. En espera activa protección anticongelante (7 °C bomba / 5 °C llama).',
+          flows: ['flow-electric', 'flow-bypass'],
+          flames: false
+        }
+      };
+
+      const state = {
+        variant: 'forzado-doble',
+        selectedPart: 'quemador',
+        isExploded: false,
+        xrayActive: false,
+        tourActive: false,
+        moment: null
+      };
+
+      const variantBtns = document.querySelectorAll('#view-funcionamiento .variant-btn');
+      const partGroups = document.querySelectorAll('#view-funcionamiento .part-group');
+      const partNavBtns = document.querySelectorAll('#view-funcionamiento .part-nav-btn');
+      const momentBtns = document.querySelectorAll('#view-funcionamiento .moment-btn');
+
+      const figCodeEl = document.getElementById('fig-code');
+      const modeHintEl = document.getElementById('mode-hint');
+      const canvasPartCountEl = document.getElementById('canvas-part-count');
+      const workshopVariantTagEl = document.getElementById('workshop-variant-tag');
+
+      const btnBackFull = document.getElementById('btn-back-full');
+      const btnCloseExplode = document.getElementById('btn-close-explode');
+      const btnResetFlow = document.getElementById('btn-reset-flow');
+
+      const cameraRig = document.getElementById('camera-rig');
+      const humosForzado = document.getElementById('humos-forzado');
+      const humosNatural = document.getElementById('humos-natural');
+      const partAcs = document.getElementById('part-acs');
+      const flowStatusText = document.getElementById('flow-status-text');
+      const svgDisplayReadout = document.getElementById('svg-display-readout');
+
+      const boilerSvg = document.getElementById('boiler-svg');
+      const outerCasingLayer = document.getElementById('outer-casing-layer');
+      const internalWrapper = document.getElementById('internal-cutaway-wrapper');
+      const xrayRing = document.getElementById('xray-ring');
+      const xrayClipCircle = document.getElementById('xray-clip-circle');
+      const xrayRingCircle = document.getElementById('xray-ring-circle');
+      const xrayRingInner = document.getElementById('xray-ring-inner');
+
+      const tourBar = document.getElementById('tour-bar');
+      const tourStepLabel = document.getElementById('tour-step-label');
+      const tourPrev = document.getElementById('tour-prev');
+      const tourNext = document.getElementById('tour-next');
+      const tourExit = document.getElementById('tour-exit');
+
+      const wsRef = document.getElementById('ws-ref');
+      const wsTitle = document.getElementById('ws-title');
+      const wsManualRef = document.getElementById('ws-manual-ref');
+      const wsWhat = document.getElementById('ws-what');
+      const wsDiagrams = document.getElementById('ws-diagrams');
+      const wsSteps = document.getElementById('ws-steps');
+      const wsFaultCause = document.getElementById('ws-fault-cause');
+      const wsFaultNotice = document.getElementById('ws-fault-notice');
+      const wsErrorCodes = document.getElementById('ws-error-codes');
+
+      function renderWorkshop(partId) {
+        const data = PARTS_DATA[partId];
+        if (!data) return;
+        wsRef.textContent = data.ref;
+        wsTitle.textContent = data.title;
+        wsManualRef.textContent = data.manualRef;
+        wsWhat.textContent = data.what;
+        wsDiagrams.innerHTML = data.diagrams
+          .map(
+            (d) =>
+              `<div class="step-diagram-card">
+                <div class="step-diagram-cap">${d.cap}</div>
+                <svg class="step-diagram-svg" viewBox="0 0 90 50" aria-hidden="true">${d.svg}</svg>
+              </div>`
+          )
+          .join('');
+        wsSteps.innerHTML = data.steps
+          .map((step, idx) => `<li><span class="step-num">0${idx + 1}</span><span>${step}</span></li>`)
+          .join('');
+        wsFaultCause.textContent = data.faultCause;
+        wsFaultNotice.textContent = data.faultNotice;
+        wsErrorCodes.innerHTML = data.codes.map((c) => `<span class="error-tag">${c}</span>`).join('');
+      }
+
+      function renderCanvasState() {
+        const vConfig = VARIANTS[state.variant];
+        variantBtns.forEach((btn) => {
+          btn.setAttribute('aria-pressed', String(btn.dataset.variant === state.variant));
+        });
+        figCodeEl.textContent = vConfig.fig;
+        workshopVariantTagEl.textContent = vConfig.label;
+        canvasPartCountEl.textContent = `${vConfig.parts.length} BLOQUES EN LÁMINA`;
+
+        if (vConfig.humosMode === 'natural') {
+          humosForzado.style.display = 'none';
+          humosNatural.style.display = 'inline';
+        } else {
+          humosForzado.style.display = 'inline';
+          humosNatural.style.display = 'none';
+        }
+
+        if (vConfig.acsAllowed) {
+          partAcs.classList.remove('is-absent');
+        } else {
+          partAcs.classList.add('is-absent');
+          if (state.selectedPart === 'acs') {
+            state.selectedPart = 'quemador';
+            state.isExploded = false;
+          }
+          if (state.moment === 'acs') setMoment(null);
+        }
+
+        partNavBtns.forEach((btn) => {
+          const p = btn.dataset.part;
+          const allowed = vConfig.parts.includes(p);
+          btn.classList.toggle('is-hidden', !allowed);
+          btn.setAttribute('aria-pressed', String(p === state.selectedPart));
+        });
+
+        const acsMomentBtn = document.querySelector('#view-funcionamiento .moment-btn[data-moment="acs"]');
+        if (acsMomentBtn) {
+          acsMomentBtn.disabled = !vConfig.acsAllowed;
+          acsMomentBtn.style.opacity = vConfig.acsAllowed ? '1' : '0.35';
+          acsMomentBtn.style.cursor = vConfig.acsAllowed ? 'pointer' : 'not-allowed';
+        }
+
+        partGroups.forEach((group) => {
+          const id = group.dataset.part;
+          group.classList.toggle('is-selected', state.isExploded && id === state.selectedPart);
+          group.classList.toggle('is-dimmed', state.isExploded && id !== state.selectedPart);
+        });
+
+        if (state.isExploded && PARTS_DATA[state.selectedPart]) {
+          cameraRig.style.transform = PARTS_DATA[state.selectedPart].camera;
+          btnBackFull.hidden = false;
+          btnCloseExplode.hidden = false;
+          modeHintEl.textContent = 'MODO DE DESPIECE · PULSA ESC O HAZ CLIC FUERA PARA VOLVER';
+        } else {
+          cameraRig.style.transform = 'translate(0px, 0px) scale(1)';
+          btnBackFull.hidden = true;
+          btnCloseExplode.hidden = true;
+          modeHintEl.textContent = 'HAZ CLIC EN UNA PIEZA PARA DESPIEZAR';
+        }
+
+        if (state.tourActive) {
+          tourBar.hidden = false;
+          const idx = vConfig.parts.indexOf(state.selectedPart);
+          tourStepLabel.textContent = `RECORRIDO 0${idx >= 0 ? idx + 1 : 1} / 0${vConfig.parts.length}`;
+        } else {
+          tourBar.hidden = true;
+        }
+        btnTour.setAttribute('aria-pressed', String(state.tourActive));
+        renderWorkshop(state.selectedPart);
+      }
+
+      function selectPart(partId, explode = true) {
+        if (!VARIANTS[state.variant].parts.includes(partId)) return;
+        state.selectedPart = partId;
+        state.isExploded = explode;
+        renderCanvasState();
+      }
+
+      function exitExplode() {
+        state.isExploded = false;
+        state.tourActive = false;
+        renderCanvasState();
+      }
+
+      function setMoment(momentId) {
+        if (momentId && state.moment === momentId) momentId = null;
+        state.moment = momentId;
+        document.querySelectorAll('.flow-path').forEach((el) => el.classList.remove('is-active'));
+        document.getElementById('flames-group').classList.remove('is-active');
+        momentBtns.forEach((btn) => btn.setAttribute('aria-pressed', String(btn.dataset.moment === momentId)));
+        if (!momentId) {
+          btnResetFlow.hidden = true;
+          svgDisplayReadout.textContent = '88°C';
+          flowStatusText.innerHTML = '<strong>FLUJO EN REPOSO</strong> · Elige uno de los cuatro momentos abajo para ver cómo recorren la caldera el gas, el agua y la electricidad.';
+          return;
+        }
+        const m = MOMENTS[momentId];
+        m.flows.forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.classList.add('is-active');
+        });
+        if (m.flames) document.getElementById('flames-group').classList.add('is-active');
+        svgDisplayReadout.textContent = m.display;
+        flowStatusText.innerHTML = m.status;
+        btnResetFlow.hidden = false;
+      }
+
+      function toggleXray(force) {
+        if (activeSheet !== 'funcionamiento') return;
+        state.xrayActive = typeof force === 'boolean' ? force : !state.xrayActive;
+        btnXray.setAttribute('aria-pressed', String(state.xrayActive));
+        if (state.xrayActive) {
+          outerCasingLayer.style.display = 'inline';
+          internalWrapper.setAttribute('clip-path', 'url(#xray-clip)');
+          xrayRing.classList.add('is-visible');
+        } else {
+          outerCasingLayer.style.display = 'none';
+          internalWrapper.removeAttribute('clip-path');
+          xrayRing.classList.remove('is-visible');
+        }
+      }
+
+      function updateXrayPosition(clientX, clientY) {
+        if (!state.xrayActive) return;
+        const rect = boilerSvg.getBoundingClientRect();
+        if (!rect.width || !rect.height) return;
+        const x = ((clientX - rect.left) / rect.width) * 840;
+        const y = ((clientY - rect.top) / rect.height) * 560;
+        xrayClipCircle.setAttribute('cx', x.toFixed(1));
+        xrayClipCircle.setAttribute('cy', y.toFixed(1));
+        xrayRingCircle.setAttribute('cx', x.toFixed(1));
+        xrayRingCircle.setAttribute('cy', y.toFixed(1));
+        xrayRingInner.setAttribute('cx', x.toFixed(1));
+        xrayRingInner.setAttribute('cy', y.toFixed(1));
+      }
+
+      function startOrToggleTour() {
+        if (activeSheet !== 'funcionamiento') return;
+        state.tourActive = !state.tourActive;
+        if (state.tourActive) {
+          selectPart(VARIANTS[state.variant].parts[0], true);
+        } else {
+          state.isExploded = false;
+          renderCanvasState();
+        }
+      }
+
+      function stepTour(delta) {
+        const parts = VARIANTS[state.variant].parts;
+        const currentIdx = Math.max(0, parts.indexOf(state.selectedPart));
+        const nextIdx = (currentIdx + delta + parts.length) % parts.length;
+        selectPart(parts[nextIdx], true);
+      }
+
+      variantBtns.forEach((btn) => btn.addEventListener('click', () => {
+        state.variant = btn.dataset.variant;
+        renderCanvasState();
+      }));
+      partGroups.forEach((group) => {
+        group.addEventListener('click', (e) => { e.stopPropagation(); selectPart(group.dataset.part, true); });
+        group.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); selectPart(group.dataset.part, true); } });
+      });
+      partNavBtns.forEach((btn) => btn.addEventListener('click', () => selectPart(btn.dataset.part, true)));
+      momentBtns.forEach((btn) => btn.addEventListener('click', () => { if (!btn.disabled) setMoment(btn.dataset.moment); }));
+      btnBackFull.addEventListener('click', exitExplode);
+      btnCloseExplode.addEventListener('click', exitExplode);
+      btnResetFlow.addEventListener('click', () => setMoment(null));
+      btnXray.addEventListener('click', () => toggleXray());
+      btnTour.addEventListener('click', startOrToggleTour);
+      tourPrev.addEventListener('click', () => stepTour(-1));
+      tourNext.addEventListener('click', () => stepTour(1));
+      tourExit.addEventListener('click', exitExplode);
+      boilerSvg.addEventListener('click', (e) => { if (e.target === boilerSvg && state.isExploded) exitExplode(); });
+      boilerSvg.addEventListener('mousemove', (e) => updateXrayPosition(e.clientX, e.clientY));
+
+      /* ---------------- LÁMINA 02: INSTALACIÓN DESGLOSADA (SECC. 5.1-5.9) ---------------- */
+      const INST_DATA = {
+        lugar: {
+          fig: 'SECC. 5.1 · LUGAR DE INSTALACIÓN, RESTRICCIONES Y PRESIÓN DE ENTRADA',
+          tag: 'SECC. 5.1',
+          ref: 'NORMATIVA · LOCAL Y PRESIÓN',
+          title: 'Lugar de instalación (5.1)',
+          manualRef: 'Manual Caldaia · Sección 5.1 (Pág. 11)',
+          svgId: 'inst-svg-lugar',
+          submodes: [],
+          what: 'Exige instalador matriculado y cumplimiento estricto de ENARGAS y normas locales. Protege la seguridad impidiendo encierros, uso de GL en subsuelos o sobrepresión de entrada.',
+          steps: [
+            'No instalar en nichos o muebles que impidan la entrada de aire al quemador bajo ninguna circunstancia.',
+            'Gas Licuado (GL): prohibido instalar en subsuelos. Tiro natural (Xa30 / City): preferible en locales no habitados (y nunca sobre piletas, cocinas, baños ni dormitorios).',
+            'Si la caldera se instala en un local habitado, colocar detector de CO (monóxido de carbono) y de Gas.',
+            'Si la presión de entrada de agua supera 0,45 MPa (4,5 bar), instalar válvula reductora regulada a 0,45 MPa.'
+          ],
+          warn: 'Cualquier manipulación de los dispositivos de seguridad entraña un grave riesgo para la salud, cuyas consecuencias serán responsabilidad de quien la efectuara.',
+          badges: ['ENARGAS', 'GL prohibido subsuelos', 'Máx entrada 0,45 MPa', 'Detector CO y Gas']
+        },
+        plantilla: {
+          fig: 'SECC. 5.2 – 5.4 · FIJACIÓN Y PLANTILLA DE INSTALACIÓN (400 × 770 MM)',
+          tag: 'SECC. 5.2 – 5.4',
+          ref: 'REPLANTEO · COTAS MM',
+          title: 'Fijación y plantilla 400 × 770 mm',
+          manualRef: 'Manual Caldaia · Secciones 5.2, 5.3 y 5.4 (Págs. 11–12)',
+          svgId: 'inst-svg-plantilla',
+          submodes: [
+            { id: 'natural', label: '5.3 · Tiro Natural (Xa30 / City)' },
+            { id: 'forzado', label: '5.4 · Tiro Balanceado / Forzado' }
+          ],
+          what: 'Fija los dos soportes al muro con tarugos y tornillos de 10 mm y presenta todas las tomas hidráulicas, de gas, termostato y salida de humos con cotas exactas.',
+          steps: [
+            'Mantener 40 cm libres de obstáculos debajo de la caldera y un mínimo de 50 cm por arriba.',
+            'Fijar los 2 soportes al muro con tarugos y tornillos de 10 mm separados 372 mm (a 15 mm del borde superior).',
+            'Alinear las 5 tomas inferiores (65 / 67 / 67 / 65 mm, 15 mm del borde): Mandada 3/4", ACS 1/2", Gas 3/4", AFS 1/2" y Retorno 3/4".',
+            'Dejar entrada para cable de termostato ambiente a 68 mm del borde izquierdo y 80 mm desde abajo.'
+          ],
+          warn: 'En Tiro Natural (5.3) la salida es vertical Ø6" (Xa30) u Ø5" (City) a 215 mm en vista lateral. En Tiro Balanceado/Forzado (5.4) el eje lateral está a 160 mm y altura 95 mm (coaxial Ø60/100) o 160 mm (forzado Ø80).',
+          badges: ['Tarugos Ø10 mm', '40 cm abajo / 50 cm arriba', '372 mm anclajes', '65/67/67/65 mm']
+        },
+        hidraulica: {
+          fig: 'SECC. 5.5 · CONEXIÓN HIDRÁULICA Y KITS DE COBRE (CALEF. / ACS / LLENADO)',
+          tag: 'SECC. 5.5',
+          ref: 'HIDRÁULICA · 3 KITS',
+          title: 'Conexión hidráulica (5.5)',
+          manualRef: 'Manual Caldaia · Sección 5.5 (Págs. 13–14)',
+          svgId: 'inst-svg-hidraulica',
+          submodes: [
+            { id: 'calef', label: 'Kit Calefacción (3/4" × 2)' },
+            { id: 'acs', label: 'Kit Sanitaria Doble Serv. (1/2" × 2)' },
+            { id: 'llenado', label: 'Kit Llenado Sólo Calef. (1/2" × 1)' }
+          ],
+          what: 'Detalla la preparación de cañerías, desagote de seguridad y el despiece exacto de los 3 kits opcionales de conexión hidráulica en cobre.',
+          steps: [
+            'Limpiar previamente toda la instalación para eliminar impurezas en cañerías y radiadores antes de conectar.',
+            'Conectar la salida de la válvula de seguridad (3 bar) a la cañería de desagote.',
+            'Colocar válvulas de cierre total de paso en calefacción y un filtro "Y" con malla de acero inoxidable.',
+            'Ensamblar en orden: junta de fibra → tuerca asiento plano → caño de cobre (Ø18 o Ø14) → tuerca cónica → arandela partida → arandela separadora → O-Ring → entrerrosca/grifo → cupla.'
+          ],
+          warn: 'Si no se conecta la salida de la válvula de seguridad a una cañería de desagote, Caldaia no se hace responsable de los daños que pudieran ocasionarse.',
+          badges: ['Filtro "Y" inox', 'Desagote válv. seg.', 'Válvulas cierre total']
+        },
+        gas: {
+          fig: 'SECC. 5.6 · CONEXIÓN DE GAS (CAÑO Ø18, VIROLA Y PURGA)',
+          tag: 'SECC. 5.6',
+          ref: 'GAS · 3/4" + VIROLA',
+          title: 'Conexión de gas (5.6)',
+          manualRef: 'Manual Caldaia · Sección 5.6 (Pág. 14)',
+          svgId: 'inst-svg-gas',
+          submodes: [],
+          what: 'Establece los 7 pasos obligatorios para conectar la línea de gas sin impurezas ni fugas, empleando el kit de gas de 3/4" con virola de sello cónico.',
+          steps: [
+            'Limpiar la cañería de gas para eliminar impurezas que afecten el funcionamiento.',
+            'Alimentar la caldera con una cañería de igual o mayor dimensión que la entrada (3/4") y verificar estado interno y externo.',
+            'Colocar válvula de desconexión, conectar línea con junta de fibra, caño Ø18 y virola, abrir válvula y purgar el aire remanente.',
+            'Verificar la estanqueidad completa de toda la conexión antes de encender.'
+          ],
+          warn: 'La presión de alimentación de gas en funcionamiento debe corresponder a 180 mm.c.a. (Gas Natural) o 280 mm.c.a. (Gas Licuado).',
+          badges: ['Virola 3/4"', 'Purga de aire', 'Prueba estanqueidad']
+        },
+        electrica: {
+          fig: 'SECC. 5.7 – 5.8 · CONEXIÓN ELÉCTRICA 220V Y TERMOSTATO DE AMBIENTE',
+          tag: 'SECC. 5.7 – 5.8',
+          ref: 'ELÉCTRICA · SEGURIDAD',
+          title: 'Eléctrica y termostato (5.7–5.8)',
+          manualRef: 'Manual Caldaia · Secciones 5.7 y 5.8 (Págs. 14–15)',
+          svgId: 'inst-svg-electrica',
+          submodes: [],
+          what: 'Exige línea monofásica 220/230V 50/60Hz con polaridad F-N respetada, Neutro 0V respecto a tierra y conexión libre de potencial para termostato de ambiente.',
+          steps: [
+            'Conectar puesta a tierra obligatoria, verificar Neutro = 0V respecto a tierra y tensión mínima de red de 195V.',
+            'Instalar llave termomagnética bipolar de 3 A exclusiva para el equipo y disyuntor diferencial en la vivienda (recomendado protector de sobretensión).',
+            'Ubicar el tomacorriente a ≥ 15 cm de cualquier punto de la caldera (nunca tapado; sin triples ni extensiones).',
+            'Para termostato de ambiente: abrir el puente eléctrico del cable provisto y conectarlo en Caso A (220V al termostato, contacto seco) o Caso B (baterías/cronotermostato).'
+          ],
+          warn: 'IMPORTANTE: Bajo ninguna circunstancia se debe alimentar el cable de conexión del termostato de ambiente a la caldera con 220 volts. Fijación tipo Y: cordón dañado solo reemplazable por servicio calificado.',
+          badges: ['Térmica bipolar 3A', 'Mín. 195 V', 'Neutro 0V / Tierra', 'Termostato sin 220V']
+        },
+        llenado: {
+          fig: 'SECC. 5.9 · LLENADO DEL CIRCUITO CERRADO Y PURGA DE AIRE',
+          tag: 'SECC. 5.9',
+          ref: 'PRESURIZACIÓN · INICIO',
+          title: 'Llenado del circuito (5.9)',
+          manualRef: 'Manual Caldaia · Sección 5.9 (Pág. 15)',
+          svgId: 'inst-svg-llenado',
+          submodes: [],
+          what: 'Presuriza el circuito de calefacción con agua fría o templada (≤ 35 °C) purgando todo el aire de radiadores y colectores antes de encender.',
+          steps: [
+            'Verificar presión de agua de alimentación suficiente y abrir las válvulas de purga de aire de los radiadores.',
+            'Abrir gradualmente el grifo de llenado inferior cargando agua a temperatura no superior a 35 °C.',
+            'Cerrar las purgas de los radiadores en el momento en que comience a salir agua.',
+            'Verificar en el manómetro/display presión entre 0,08 y 0,2 MPa (0,8 y 2 bar), cerrar el grifo y comprobar en caliente que no supere 0,25 MPa (2,5 bar).'
+          ],
+          warn: 'El circuito de calefacción debe funcionar presurizado (válvula de llenado cerrada) y sin reposición de agua permanente (válvula abierta).',
+          badges: ['Carga ≤ 35 °C', '0,08–0,2 MPa llenado', 'Máx. 0,25 MPa caliente']
+        }
+      };
+
+      const KIT_VARIANTS = {
+        calef: {
+          heading: 'KIT DE CONEXIÓN PARA AGUA DE CALEFACCIÓN (CANT: 2) · SECC. 5.5',
+          p1: 'Conexión 3/4" en caldera',
+          p2: 'Tuerca 3/4" con asiento plano',
+          p3: 'Caño Ø18 de cobre',
+          p4: 'Tuerca 3/4" cónica',
+          p5: 'Entrerrosca 3/4"×3/4"',
+          p6: 'Cupla 3/4"'
+        },
+        acs: {
+          heading: 'KIT DE CONEXIÓN PARA AGUA SANITARIA (DOBLE SERVICIO · CANT: 2) · SECC. 5.5',
+          p1: 'Conexión 1/2" en caldera',
+          p2: 'Tuerca 1/2" con asiento plano',
+          p3: 'Caño Ø14 de cobre',
+          p4: 'Tuerca M22 cónica',
+          p5: 'Entrerrosca M22×1/2"',
+          p6: 'Cupla 1/2"'
+        },
+        llenado: {
+          heading: 'KIT DE LLENADO (MODELOS SÓLO CALEFACCIÓN · CANT: 1) · SECC. 5.5',
+          p1: 'Conexión 1/2" en caldera',
+          p2: 'Tuerca 1/2" con asiento plano',
+          p3: 'Caño Ø14 de cobre',
+          p4: 'Tuerca M22 cónica',
+          p5: 'Grifo M22 - 1/2" Macho-Macho',
+          p6: 'Cupla 1/2"'
+        }
+      };
+
+      let activeInstId = 'plantilla';
+      let activeInstSub = { plantilla: 'natural', hidraulica: 'calef' };
+
+      function renderInstSubmodes(id) {
+        const d = INST_DATA[id];
+        const bar = document.getElementById('inst-submode-bar');
+        if (!d.submodes || d.submodes.length === 0) {
+          bar.innerHTML = '';
+          return;
+        }
+        const current = activeInstSub[id] || d.submodes[0].id;
+        bar.innerHTML = d.submodes
+          .map(
+            (m) =>
+              `<button type="button" class="part-nav-btn inst-sub-btn" data-sub="${m.id}" aria-pressed="${m.id === current}">${m.label}</button>`
+          )
+          .join('');
+        bar.querySelectorAll('.inst-sub-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            activeInstSub[id] = btn.dataset.sub;
+            applyInstSubmode(id, btn.dataset.sub);
+            renderInstSubmodes(id);
+          });
+        });
+        applyInstSubmode(id, current);
+      }
+
+      function applyInstSubmode(id, sub) {
+        if (id === 'plantilla') {
+          const isNat = sub === 'natural';
+          document.getElementById('inst-lateral-natural').style.display = isNat ? 'inline' : 'none';
+          document.getElementById('inst-lateral-forzado').style.display = isNat ? 'none' : 'inline';
+          document.getElementById('inst-flue-front-label').textContent = isNat
+            ? 'Salida 6" (Xa30) / 5" (City)'
+            : 'Coaxial Ø60/100 · T. Forz. Ø80';
+        } else if (id === 'hidraulica') {
+          const k = KIT_VARIANTS[sub] || KIT_VARIANTS.calef;
+          document.getElementById('kit-svg-heading').textContent = k.heading;
+          document.getElementById('kit-p1').textContent = k.p1;
+          document.getElementById('kit-p2').textContent = k.p2;
+          document.getElementById('kit-p3').textContent = k.p3;
+          document.getElementById('kit-p4').textContent = k.p4;
+          document.getElementById('kit-p5').textContent = k.p5;
+          document.getElementById('kit-p6').textContent = k.p6;
+        }
+      }
+
+      const instBtns = document.querySelectorAll('.inst-btn, .inst-step-btn');
+      function selectInst(id) {
+        const d = INST_DATA[id];
+        if (!d) return;
+        activeInstId = id;
+        document.querySelectorAll('.inst-btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.inst === id)));
+        document.querySelectorAll('.inst-step-btn').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.inst === id)));
+        ['inst-svg-lugar', 'inst-svg-plantilla', 'inst-svg-hidraulica', 'inst-svg-gas', 'inst-svg-electrica', 'inst-svg-llenado'].forEach((svgId) => {
+          document.getElementById(svgId).style.display = svgId === d.svgId ? 'inline' : 'none';
+        });
+        document.getElementById('inst-fig-code').textContent = d.fig;
+        document.getElementById('inst-tag').textContent = d.tag;
+        document.getElementById('inst-ref').textContent = d.ref;
+        document.getElementById('inst-title').textContent = d.title;
+        document.getElementById('inst-manual-ref').textContent = d.manualRef;
+        document.getElementById('inst-what').textContent = d.what;
+        document.getElementById('inst-steps').innerHTML = d.steps
+          .map((s, i) => `<li><span class="step-num">0${i + 1}</span><span>${s}</span></li>`)
+          .join('');
+        document.getElementById('inst-warn').textContent = d.warn;
+        document.getElementById('inst-badges').innerHTML = d.badges
+          .map((b) => `<span class="norm-tag">${b}</span>`)
+          .join('');
+        renderInstSubmodes(id);
+      }
+      instBtns.forEach((b) => b.addEventListener('click', () => selectInst(b.dataset.inst)));
+      selectInst('plantilla');
+
+      /* ---------------- LÁMINA 03: SALIDA DE HUMOS + SIMULADOR ---------------- */
+      const FLUE_DATA = {
+        natural: {
+          fig: 'FIG. 5.10.1 · TIRO NATURAL (CÁMARA ABIERTA Ø5" / Ø6")',
+          tag: 'SECC. 5.10.1',
+          ref: 'CÁMARA ABIERTA · 4 VIENTOS',
+          title: 'Tiro natural y rejillas',
+          manualRef: 'Modelos Xa30 (Ø152 mm / 6") y Xa30 City (Ø127 mm / 5")',
+          svgId: 'flue-svg-natural',
+          foot: '<strong>TIRO NATURAL</strong> · Requiere rejilla inferior ≥ 140 cm² (&lt; 30 cm del piso) y sombrerete a los 4 vientos.',
+          what: 'Evacua los gases por convección natural sin ventilador, tomando aire del local. Exige conducto exclusivo en acero inoxidable AISI316 aislado y remate a los 4 vientos.',
+          steps: [
+            'Respetar el diámetro exacto de la brida (6" en Xa30 / 5" en City) sin reducciones y a > 15 cm de material combustible.',
+            'Dar pendiente ascendente mínima del 4 % en tramo horizontal (0,3 a 1 m) y altura vertical entre 1,5 y 10 m.',
+            'Colocar sombrerete reglamentario a ≥ 1,80 m sobre techo transitable dentro del cono de 45° y rejilla inferior NAG215 ≥ 140 cm².'
+          ],
+          warn: 'No instalar en locales con campanas o extractores sin suplementar la rejilla de aire. Si atraviesa tabique combustible, dejar 5 cm extra con aislante ignífugo.'
+        },
+        coaxial: {
+          fig: 'FIG. 5.10.2 · TIRO BALANCEADO COAXIAL Ø60/100 MM',
+          tag: 'SECC. 5.10.2',
+          ref: 'CÁMARA CERRADA · COAXIAL',
+          title: 'Coaxial horizontal y vertical',
+          manualRef: 'Modelos X30f, Xa30f, X35f, Xa35f y City (GN/GL)',
+          svgId: 'flue-svg-coaxial',
+          foot: '<strong>COAXIAL Ø60/100</strong> · Sin empalmes en tubo aluminio Ø60 mm. Restrictor obligatorio si &lt; 2 m (horiz.) o &lt; 3 m (vert.).',
+          what: 'Un tubo plástico exterior Ø100 mm toma aire limpio del exterior mientras el tubo interior de aluminio Ø60 mm expulsa los gases de combustión en un solo paso.',
+          steps: [
+            'Dejar sobresalir el tubo Ø60 mm del PVC Ø100 mm: 60 mm hacia el terminal y 25 mm hacia el codo (30 mm en salida vertical).',
+            'Usar camisa Ø110 mm en pared para no amurar el tubo y colocar centrador (12) si el tramo supera 1 metro.',
+            'Instalar el restrictor de humos (2) siempre que el conducto sea menor a 2 m lineal horizontal (o 3 m vertical).'
+          ],
+          warn: 'El tubo interior de aluminio Ø60 mm debe ser de una sola pieza entre codo y terminal (prohibido empalmar con cuplas). Sellar cuplas plásticas Ø100 con silicona.'
+        },
+        bitubo: {
+          fig: 'FIG. 5.10.3 · TIRO BALANCEADO BITUBO Ø80 / Ø100 MM',
+          tag: 'SECC. 5.10.3',
+          ref: 'CONDUCTOS SEPARADOS · SOLO GN',
+          title: 'Bitubo Ø80 / Ø100 mm',
+          manualRef: 'Modelos GN únicamente (máx. 20 m en X30f / 15 m en X35f)',
+          svgId: 'flue-svg-bitubo',
+          foot: '<strong>BITUBO Ø80/100</strong> · Exclusivo para calderas a Gas Natural. Aislar escape si supera los 2 metros.',
+          what: 'Separa la admisión de aire (PVC Ø100 mm) de la expulsión de gases (aluminio Ø80 mm con brida) para alcanzar mayores distancias en edificios.',
+          steps: [
+            'Asegurar una separación mínima de 50 cm entre el terminal de aspiración y el de expulsión sobre la misma pared.',
+            'Hacer sobresalir ambos terminales al menos 20 mm fuera de la pared y verificar estanqueidad con guarniciones Ø80/Ø100.',
+            'Aislar térmicamente el tubo de expulsión Ø80 cuando supere los 2 metros para evitar condensación.'
+          ],
+          warn: 'La opción de salida Bitubo está habilitada únicamente para calderas a Gas Natural (GN). Cada codo de 90° adicional reduce 1,30 m la longitud máxima.'
+        },
+        forzado: {
+          fig: 'FIG. 5.10.4 · TIRO FORZADO Ø80 MM (ASPIRACIÓN DEL AMBIENTE)',
+          tag: 'SECC. 5.10.4',
+          ref: 'CÁMARA ABIERTA + VENTILADOR',
+          title: 'Tiro forzado Ø80 mm',
+          manualRef: 'Modelos Xa30T, X35T, Xa35T City (máx. 20 m / 15 m)',
+          svgId: 'flue-svg-forzado',
+          foot: '<strong>TIRO FORZADO Ø80</strong> · Verificar presencia obligatoria de rejilla de aspiración (21) y ventilación inferior ≥ 140 cm².',
+          what: 'Utiliza el electroventilador para impulsar los gases por un conducto único Ø80 mm, pero toma el aire comburente del local donde está instalada.',
+          steps: [
+            'Verificar antes de encender que esté colocada la rejilla de aspiración (21) en lugar de la tapa cerrada (24).',
+            'Asegurar entrada de aire permanente al local ≥ 140 cm² a altura < 30 cm del nivel de piso.',
+            'Conectar tubo de aluminio Ø80 mm (acoplando tramos con cupla y guarnición si supera 6 m) y respetar restrictor (2) si < 1 m.'
+          ],
+          warn: 'NUNCA poner en funcionamiento si falta la rejilla de aspiración (21) ni instalar dentro de nichos o muebles cerrados.'
+        }
+      };
+
+      let activeFlue = 'coaxial';
+      const flueBtns = document.querySelectorAll('.flue-btn');
+      const calcModel = document.getElementById('calc-model');
+      const calcLen = document.getElementById('calc-len');
+      const calcElbows = document.getElementById('calc-elbows');
+      const calcLenVal = document.getElementById('calc-len-val');
+      const calcVerdict = document.getElementById('calc-verdict');
+      const calcRestrictor = document.getElementById('calc-restrictor');
+
+      function updateFlueCalc() {
+        const modelSize = calcModel.value; // '30' or '35'
+        const len = parseFloat(calcLen.value);
+        const elbows = parseInt(calcElbows.value, 10);
+        calcLenVal.textContent = `${len.toFixed(1)} m`;
+
+        let maxLimit = 5;
+        let restrictorThreshold = 2;
+        if (activeFlue === 'coaxial') {
+          maxLimit = modelSize === '30' ? 5 : 3;
+          restrictorThreshold = 2;
+        } else if (activeFlue === 'bitubo' || activeFlue === 'forzado') {
+          maxLimit = modelSize === '30' ? 20 : 15;
+          restrictorThreshold = 1;
+        } else {
+          maxLimit = 10;
+          restrictorThreshold = 0;
+        }
+
+        const effectiveMax = Number((maxLimit - elbows * 1.3).toFixed(2));
+        const withinLimit = len <= effectiveMax;
+
+        if (activeFlue === 'natural') {
+          const okNat = len >= 1.5 && len <= 10;
+          calcVerdict.textContent = okNat
+            ? `CUMPLE TIRO NATURAL (${len.toFixed(1)} m dentro de 1,5 – 10 m)`
+            : `FUERA DE RANGO TIRO NATURAL (altura vertical permitida: 1,5 a 10 m)`;
+          calcVerdict.className = `flue-verdict ${okNat ? 'verdict-ok' : 'verdict-warn'}`;
+          calcRestrictor.textContent = 'Tiro natural no lleva restrictor (2); sí exige pendiente 4 %, aislación 25 mm y sombrerete 4 vientos.';
+          return;
+        }
+
+        calcVerdict.textContent = withinLimit
+          ? `VÁLIDO: ${len.toFixed(1)} m ≤ máx. permitido ${effectiveMax} m (base ${maxLimit} m − ${elbows} codo/s)`
+          : `EXCEDIDO: ${len.toFixed(1)} m supera el máximo ${effectiveMax} m para esta configuración`;
+        calcVerdict.className = `flue-verdict ${withinLimit ? 'verdict-ok' : 'verdict-warn'}`;
+
+        if (len < restrictorThreshold) {
+          calcRestrictor.textContent = `RESTRICTOR (2) OBLIGATORIO: la longitud (${len.toFixed(1)} m) es menor a ${restrictorThreshold} m (en coaxial vertical: < 3 m).`;
+        } else {
+          calcRestrictor.textContent = `Sin restrictor (2) por longitud (≥ ${restrictorThreshold} m). En bitubo > 2 m, aislar tubo de gases.`;
+        }
+      }
+
+      function selectFlue(id) {
+        const d = FLUE_DATA[id];
+        if (!d) return;
+        activeFlue = id;
+        flueBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.flue === id)));
+        ['flue-svg-natural', 'flue-svg-coaxial', 'flue-svg-bitubo', 'flue-svg-forzado'].forEach((sid) => {
+          document.getElementById(sid).style.display = sid === d.svgId ? 'inline' : 'none';
+        });
+        document.getElementById('flue-fig-code').textContent = d.fig;
+        document.getElementById('flue-tag').textContent = d.tag;
+        document.getElementById('flue-ref').textContent = d.ref;
+        document.getElementById('flue-title').textContent = d.title;
+        document.getElementById('flue-manual-ref').textContent = d.manualRef;
+        document.getElementById('flue-foot-note').innerHTML = d.foot;
+        document.getElementById('flue-what').textContent = d.what;
+        document.getElementById('flue-steps').innerHTML = d.steps
+          .map((s, i) => `<li><span class="step-num">0${i + 1}</span><span>${s}</span></li>`)
+          .join('');
+        document.getElementById('flue-warn').textContent = d.warn;
+        updateFlueCalc();
+      }
+
+      flueBtns.forEach((b) => b.addEventListener('click', () => selectFlue(b.dataset.flue)));
+      calcModel.addEventListener('change', updateFlueCalc);
+      calcLen.addEventListener('input', updateFlueCalc);
+      calcElbows.addEventListener('change', updateFlueCalc);
+      selectFlue('coaxial');
+
+      /* ---------------- LÁMINA 04: FICHA, TABLERO, MANTENIMIENTO Y CÓDIGOS ---------------- */
+      const BOARD_ITEMS = {
+        A: { tag: 'SECC. 2.2 / 2.3', kicker: 'BOTÓN A', title: 'Interruptor principal [A]', sub: 'Posición 0 (Apagado total) / I (Encendido)', body: 'Corta o habilita la alimentación eléctrica general de la caldera. En posición "0" se desactiva también la función anticongelante.', action: 'Para primer encendido, girar en sentido horario a "I". Para apagado prolongado, apagar display con "B", llevar "A" a "0", cerrar gas y desenchufar.' },
+        B: { tag: 'SECC. 2.2 / 2.7', kicker: 'BOTÓN B', title: 'Encendido / Verano / Invierno [B]', sub: 'Pulsación corta alterna estación · Mantenida apaga display', body: 'Alterna entre modo Invierno (calefacción + ACS) y modo Verano (solo agua sanitaria en modelos doble servicio).', action: 'Mantener apretado hasta apagar el display para dejar la caldera en espera con función anticongelante activa (7 °C bomba / 5 °C quemador).' },
+        C: { tag: 'SECC. 2.5', kicker: 'BOTONES C', title: 'Regulación calefacción [C]', sub: 'Rango 40–85 °C (Tiro forzado) · 60–85 °C (Tiro natural) · 30–50 °C (Piso)', body: 'Ajusta la temperatura máxima de mandada de calefacción en posición Invierno, mostrándola en el display "2".', action: 'Una vez fijado el valor deseado, el display vuelve a indicar la temperatura actual del circuito de calefacción.' },
+        E: { tag: 'SECC. 2.4', kicker: 'BOTONES E', title: 'Regulación agua sanitaria [E]', sub: 'Rango 30–60 °C (Sólo modelos doble servicio)', body: 'Ajusta la temperatura del agua caliente sanitaria (display "3"), activa tanto en modo Verano como en Invierno.', action: 'El manual recomienda regular el agua caliente sanitaria entre 41 y 43 °C para confort y menor incrustación calcárea.' },
+        F: { tag: 'SECC. 2.3', kicker: 'BOTÓN F', title: 'Reset de bloqueo [F]', sub: 'Desbloqueo tras anomalía E01–E09', body: 'Reinicia la placa electrónica luego de corregir una falla de llama (E01) u otro bloqueo de seguridad.', action: 'Mantener apretado hasta que desaparezca el símbolo de bloqueo (9) y repita el ciclo de encendido.' },
+        D: { tag: 'SECC. 2.2', kicker: 'BOTÓN D', title: 'Info / Service [D]', sub: 'Uso exclusivo del servicio técnico', body: 'Permite acceder al modo de diagnóstico e información interna del tablero digital (ítem "7").', action: 'Reservado exclusivamente para personal técnico capacitado durante mantenimiento o calibración.' },
+        DISPLAY: { tag: 'SECC. 2.2', kicker: 'DISPLAY 1–9', title: 'Indicadores digitales (1 al 9)', sub: 'Estado, temperaturas, presión, llama y bloqueos', body: '1: Estado · 2: Temp. calefacción (o código "E") · 3: Temp. ACS · 4: Presión en bar/MPa · 5: Presencia de llama · 6: Mantenimiento · 7: Info/Service · 8: Falta de llama · 9: Bloqueo.', action: 'Controlar periódicamente el ítem "4" con la caldera encendida: debe mantenerse entre 0,08 y 0,15 MPa (0,8 a 1,5 bar).' }
+      };
+
+      const SPEC_TABLES = {
+        standard: {
+          headers: ['Parámetro (Pág. 9)', 'Unidad', 'Xa30', 'X30f / X30fP', 'Xa30f / Xa30fP', 'X35f / X35fP', 'Xa35f / Xa35fP'],
+          rows: [
+            ['Pot. máx. consumida GN', 'Kcal/h', '30.500', '30.500', '30.500', '34.000', '34.000'],
+            ['Pot. entregada máx. GN', 'Kcal/h', '28.000', '28.000', '28.000', '31.000', '31.000'],
+            ['Pot. entregada mín. GN', 'Kcal/h', '10.500', '8.500', '8.500', '11.000', '11.000'],
+            ['Pot. máx. consumida GL', 'Kcal/h', '25.500', '25.500', '25.500', '—', '28.600'],
+            ['Rendimiento nominal', '%', '92,5', '92', '92,7', '92,7', '92,7'],
+            ['Temp. calef. (Rad. / Piso)', '°C', '60–85 / —', '40–85 / 30–50', '40–85 / 30–50', '40–85 / 30–50', '40–85 / 30–50'],
+            ['Caudal ACS ΔT 20°C (GN/GL)', 'L/min', '20 / 15,7', '—', '20 / 15,7', '—', '23 / 17,3'],
+            ['Potencia eléctrica (220V)', 'W', '88', '140', '140', '140', '140'],
+            ['Peso', 'Kg', '38', '33', '38,2', '38', '38,5'],
+            ['Presión gas quem. GN (máx/mín)', 'mm.c.a.', '130 / 20', '120 / 10', '112 / 20', '130 / 11', '130 / 11']
+          ]
+        },
+        city: {
+          headers: ['Parámetro City (Pág. 10)', 'Unidad', 'Xa30 City', 'X30f City', 'Xa30f/T City', 'X35f/T City', 'Xa35f/T City'],
+          rows: [
+            ['Pot. máx. consumida GN', 'Kcal/h', '19.800', '19.800', '19.800', '19.800', '19.800'],
+            ['Pot. entregada máx. GN', 'Kcal/h', '18.200', '18.200', '18.200', '18.200', '18.200'],
+            ['Pot. entregada mín. GN', 'Kcal/h', '10.500', '8.500', '8.500', '11.000', '11.000'],
+            ['Rendimiento nominal', '%', '92,5', '92', '92,7', '92,7', '92,7'],
+            ['Caudal ACS ΔT 20°C GN', 'L/min', '14', '—', '14', '—', '14'],
+            ['Presión gas quem. GN (máx/mín)', 'mm.c.a.', '60 / 20', '50 / 10', '45 / 20', '50 / 11', '50 / 11'],
+            ['Salida tiro natural / forzado', 'mm / Pulg', '5"', '60/100', '60/100 · Ø80', '60/100 · Ø80', '60/100 · Ø80']
+          ]
+        }
+      };
+
+      const ERROR_CODES = [
+        { code: 'E01', title: 'Falta de llama', cause: 'Falta o baja presión de gas a la entrada, rejas de ventilación obstruidas o conducto de humos mal instalado.', action: 'Verificar llave de gas abierta y presión a potencia máxima; revisar ventilación y chimenea; presionar Reset (F).' },
+        { code: 'E02', title: 'Termostato / Presostato de humos', cause: 'Obstrucción en la salida de humos, conducto defectuoso o intercambiador agua/humos obstruido.', action: 'Verificar conducto y terminal de humos según sección 5.10; contactar al servicio técnico si persiste.' },
+        { code: 'E03', title: 'Avería sensor calefacción', cause: 'Mal funcionamiento de la sonda NTC de temperatura de agua de calefacción.', action: 'Reemplazar o reparar el sensor (contactar al servicio técnico).' },
+        { code: 'E04', title: 'Avería sensor sanitario', cause: 'Mal funcionamiento de la sonda NTC de temperatura de agua sanitaria (ACS).', action: 'Reemplazar o reparar el sensor sanitario (contactar al servicio técnico).' },
+        { code: 'E05', title: 'Modulador válvula de gas', cause: 'Problema en la corriente del modulador de la válvula de gas.', action: 'Conectar correctamente el cable del modulador; si persiste, contactar al servicio técnico.' },
+        { code: 'E06', title: 'Sobretemperatura primario', cause: 'Temperatura de agua de mandada superior a los 90 °C.', action: 'Bajar la temperatura de calefacción en el display ("C"). Si persiste, contactar al servicio técnico.' },
+        { code: 'E07', title: 'Protección bomba primario', cause: 'Presencia de aire en circuito primario, bomba circuladora trabada u obstrucción en el circuito.', action: 'Purgar el aire de la instalación, destrabar el rotor de la bomba o limpiar el circuito primario.' },
+        { code: 'E08', title: 'Presión fuera de rango', cause: 'Presión menor a 0,08 MPa (0,8 bar) o mayor a 0,25 MPa (2,5 bar) en el circuito primario.', action: 'Cargar o purgar agua hasta ubicar entre 0,08 y 0,15 MPa y luego presionar Reset (F).' },
+        { code: 'E09', title: 'Termostato de seguridad', cause: 'Temperatura en circuito primario > 100 °C, agua sanitaria seteada muy alta o bomba trabada.', action: 'Purgar aire, regular ACS a 42/44 °C, destrabar bomba y presionar Reset (F).' },
+        { code: 'E10', title: 'Error de programación', cause: 'Corte de energía eléctrica o sobretensión en la red.', action: 'Contactar al servicio técnico autorizado.' },
+        { code: 'Sin código', title: 'Fallas sin aviso numérico', cause: 'Display apagado (desenchufada o fusible quemado); no enciende ACS (filtro flujostato sucio); condensación (chimenea o aire insuficiente).', action: 'Revisar alimentación y fusible, limpiar filtro flujostato o corregir salida de humos y rejilla de aire.' }
+      ];
+
+      function setRefRight(tag, kicker, title, sub, body, action) {
+        document.getElementById('ref-right-tag').textContent = tag;
+        document.getElementById('ref-right-kicker').textContent = kicker;
+        document.getElementById('ref-right-title').textContent = title;
+        document.getElementById('ref-right-sub').textContent = sub;
+        document.getElementById('ref-right-body').textContent = body;
+        document.getElementById('ref-right-action').textContent = action;
+      }
+
+      function renderSpecTable(lineKey) {
+        const t = SPEC_TABLES[lineKey];
+        const head = `<thead><tr>${t.headers.map((h) => `<th>${h}</th>`).join('')}</tr></thead>`;
+        const body = `<tbody>${t.rows
+          .map((r) => `<tr><td>${r[0]}</td><td class="mono">${r[1]}</td>${r.slice(2).map((c) => `<td class="num">${c}</td>`).join('')}</tr>`)
+          .join('')}</tbody>`;
+        document.getElementById('spec-table').innerHTML = head + body;
+      }
+
+      document.getElementById('spec-line-select').addEventListener('change', (e) => renderSpecTable(e.target.value));
+      renderSpecTable('standard');
+
+      const errorGrid = document.getElementById('error-selector-grid');
+      errorGrid.innerHTML = ERROR_CODES.map(
+        (item, i) => `<button type="button" class="code-select-btn" data-err="${i}" aria-pressed="${i === 0}">${item.code}</button>`
+      ).join('');
+
+      function selectError(idx) {
+        const item = ERROR_CODES[idx];
+        errorGrid.querySelectorAll('.code-select-btn').forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.err) === idx)));
+        setRefRight('SECC. 7 · PÁG. 31', `CÓDIGO ${item.code}`, item.title, 'Diagnóstico oficial Caldaia Series X', item.cause, item.action);
+      }
+
+      errorGrid.querySelectorAll('.code-select-btn').forEach((b) => b.addEventListener('click', () => selectError(Number(b.dataset.err))));
+
+      document.querySelectorAll('.board-btn-area').forEach((el) => {
+        const pick = () => {
+          document.querySelectorAll('.board-btn-area').forEach((n) => n.classList.remove('is-active'));
+          el.classList.add('is-active');
+          const d = BOARD_ITEMS[el.dataset.board];
+          setRefRight(d.tag, d.kicker, d.title, d.sub, d.body, d.action);
+        };
+        el.addEventListener('click', pick);
+        el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+      });
+
+      const refTabBtns = document.querySelectorAll('.ref-tab-btn');
+      function selectRefTab(tab) {
+        refTabBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.reftab === tab)));
+        document.getElementById('ref-view-tablero').style.display = tab === 'tablero' ? 'flex' : 'none';
+        document.getElementById('ref-view-tabla').style.display = tab === 'tabla' ? 'block' : 'none';
+        document.getElementById('ref-view-mantenimiento').style.display = tab === 'mantenimiento' ? 'flex' : 'none';
+        document.getElementById('ref-view-anomalias').style.display = tab === 'anomalias' ? 'block' : 'none';
+
+        if (tab === 'tablero') {
+          document.getElementById('ref-fig-code').textContent = 'SECC. 2.2 · TABLERO DE CONTROL DIGITAL (HAZ CLIC EN CADA ELEMENTO)';
+          const d = BOARD_ITEMS.A;
+          setRefRight(d.tag, d.kicker, d.title, d.sub, d.body, d.action);
+        } else if (tab === 'tabla') {
+          document.getElementById('ref-fig-code').textContent = 'SECC. 4.1 · FICHA TÉCNICA COMPARATIVA (PÁGS. 9–10)';
+          setRefRight('SECC. 4.1', 'DATOS DE FÁBRICA', 'Ficha técnica GN / GL', 'Dimensiones 400 × 770 × 340 mm · 220V 50/60Hz', 'Valores nominales ensayados de fábrica para Gas Natural (180 mm.c.a.) y Gas Licuado (280 mm.c.a.).', 'Cambia entre Serie X estándar y Línea City en el selector superior para comparar potencias y caudales.');
+        } else if (tab === 'mantenimiento') {
+          document.getElementById('ref-fig-code').textContent = 'SECC. 6 · MANTENIMIENTO ANUAL Y CONTROL DE GAS EN VÁLVULA SIT / SIEMENS';
+          setRefRight('SECC. 6.2.1', 'SERVICIO ANUAL', 'Control de presión de gas', 'Al final de cada período invernal', 'Limpiar incrustaciones en intercambiador y electrodos, comprobar seguridades sin puentear y medir presión de gas en toma "1" con manómetro.', 'Encender la caldera al máximo abriendo una canilla de agua sanitaria, aflojar 2 vueltas el tornillo "1" y verificar 180 mm.c.a. (GN) o 280 mm.c.a. (GL).');
+        } else {
+          document.getElementById('ref-fig-code').textContent = 'SECC. 7 · PROBLEMAS DE FUNCIONAMIENTO Y SEÑALIZACIÓN DE ANOMALÍAS';
+          selectError(0);
+        }
+      }
+      refTabBtns.forEach((b) => b.addEventListener('click', () => selectRefTab(b.dataset.reftab)));
+      selectRefTab('tablero');
+
+      /* ---------------- GLOBAL KEYBOARD ---------------- */
+      document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
+        if (e.key === 'Escape' && activeSheet === 'funcionamiento') {
+          exitExplode();
+          if (state.xrayActive) toggleXray(false);
+        } else if ((e.key === 'l' || e.key === 'L') && activeSheet === 'funcionamiento') {
+          toggleXray();
+        } else if ((e.key === 'p' || e.key === 'P' || e.key === 'r' || e.key === 'R') && activeSheet === 'funcionamiento') {
+          startOrToggleTour();
+        } else if (e.key === 'ArrowRight' && state.tourActive && activeSheet === 'funcionamiento') {
+          e.preventDefault();
+          stepTour(1);
+        } else if (e.key === 'ArrowLeft' && state.tourActive && activeSheet === 'funcionamiento') {
+          e.preventDefault();
+          stepTour(-1);
+        } else if (/^[1-7]$/.test(e.key) && activeSheet === 'funcionamiento') {
+          const parts = VARIANTS[state.variant].parts;
+          const idx = Number(e.key) - 1;
+          if (parts[idx]) selectPart(parts[idx], true);
+        }
+      });
+
+      renderCanvasState();
+    })();
+  </script>
+</body>
+</html>
